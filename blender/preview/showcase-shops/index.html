@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>החנויות | כיכר צינה (דיזנגוף) 1940</title>
+  <style>
+    /* Hallmark · macrostructure: Catalogue · tone: archival · anchor hue: olive */
+    :root {
+      color-scheme: light;
+      --paper: #f5f2e9;
+      --card: #fcfaf4;
+      --ink: #242721;
+      --muted: #575b51;
+      --line: #d4d2c7;
+      --accent: #344a3c;
+      --on-accent: #fff;
+      --empty: #e8e5da;
+      --backdrop: #171b17d9;
+      --face: "Segoe UI", Arial, sans-serif;
+      --display: "David", "Noto Serif Hebrew", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--face); }
+    a { color: var(--accent); text-underline-offset: .25em; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(100% - 2.5rem, 84rem); margin-inline: auto; }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .wrap { min-height: 3.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .masthead strong, .masthead a { font-size: .91rem; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; padding-block: 2.5rem 1.55rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-family: var(--display); font-size: clamp(3.55rem, 7vw, 5.8rem); line-height: .94; font-weight: 700; }
+    .intro p { color: var(--muted); margin-top: .8rem; }
+    .section-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .section-links a, .bays button, .close {
+      border: 1px solid var(--line); background: var(--card); border-radius: 4px; padding: .42rem .68rem; white-space: nowrap;
+    }
+    .section-links a:hover, .bays button:hover, .close:hover { border-color: var(--accent); }
+    .bays button[aria-pressed="true"] {
+      color: var(--on-accent); background: var(--accent); border-color: var(--accent);
+    }
+    h1, h2, h3 { min-width: 0; overflow-wrap: anywhere; }
+    .group { border-top: 1px solid var(--line); padding-block: 1.1rem 1.8rem; }
+    .group h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin-bottom: .75rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .shop { border: 1px solid var(--line); background: var(--card); min-width: 0; }
+    .store-sign { display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--empty); }
+    .store-sign img { display: block; width: 100%; height: auto; aspect-ratio: 32 / 5; }
+    .shot { display: block; position: relative; width: 100%; padding: 0; border: 0; background: var(--empty); text-align: start; aspect-ratio: 4 / 3; }
+    .shot:disabled { cursor: default; }
+    .shot img, .image-fallback { width: 100%; height: 100%; }
+    .shot img { display: block; object-fit: cover; }
+    .shot.texture-view { aspect-ratio: 3 / 2; }
+    .shot.texture-view img { object-fit: contain; }
+    .shot:hover:not(:disabled) .zoom { text-decoration: underline; }
+    .image-fallback {
+      padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .3rem; color: var(--muted); background: var(--empty); text-align: center;
+    }
+    .image-fallback strong { color: var(--ink); }
+    .zoom { position: absolute; inset-inline-end: .65rem; bottom: .65rem; background: var(--card); color: var(--ink); border-radius: 3px; font-size: .81rem; line-height: 1.2; padding: .34rem .5rem; pointer-events: none; }
+    .details { padding: .8rem .9rem .85rem; border-top: 1px solid var(--line); }
+    .shop-title { display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; }
+    .shop h3 { font-size: 1.1rem; }
+    .shop-id, .bays button { font-variant-numeric: tabular-nums; }
+    .shop-id { color: var(--muted); font-size: .79rem; }
+    .shop-meta { margin-top: .55rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .frame { color: var(--muted); font-size: .86rem; }
+    .bays { display: flex; flex-wrap: wrap; gap: .28rem; }
+    .bays button { padding: .22rem .43rem; font-size: .8rem; }
+    footer { color: var(--muted); border-top: 1px solid var(--line); padding-block: 1.05rem 2rem; font-size: .86rem; }
+    dialog { width: min(64rem, calc(100% - 1.5rem)); max-height: calc(100% - 1.5rem); border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0; }
+    dialog::backdrop { background: var(--backdrop); }
+    .dialog-bar { display: flex; gap: .75rem; justify-content: space-between; align-items: center; padding: .65rem .85rem; }
+    dialog img { display: block; width: 100%; max-height: 78vh; object-fit: contain; background: var(--empty); }
+    dialog.sign-preview img { aspect-ratio: 32 / 5; height: auto; }
+    [hidden] { display: none !important; }
+    @media (max-width: 820px) {
+      .wrap { width: calc(100% - 1.5rem); }
+      .intro { align-items: start; flex-direction: column; gap: .9rem; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .intro { padding-block: 1.65rem 1.25rem; }
+      .masthead strong, .masthead a { font-size: .83rem; }
+    }
+  </style>
+<style>
+  .story { margin: 0 auto; padding: 18px 20px 20px; width: min(100% - 2rem, 62rem); box-sizing: border-box; border-radius: 14px; background: #1d2a5a; color: #fff; font: 400 .98rem/1.65 "Heebo", "Segoe UI", Arial, sans-serif; }
+  .story h2 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.3; color: #f3dfa8; }
+  .story p { margin: 0 0 10px; color: rgba(255,255,255,.9); }
+  .story ul { margin: 0 0 14px; padding-inline-start: 1.1rem; display: grid; gap: 5px; }
+  .story b { color: #f3dfa8; }
+  .story a { color: #f3dfa8; }
+  .story .back { display: inline-block; padding: 9px 22px; border-radius: 999px; background: #f4ead0; color: #1d2a5a; font-weight: 700; text-decoration: none; }
+  .story [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <strong>כיכר צינה (דיזנגוף) · 1940</strong>
+      <a href="../showcase-people/">הדמויות</a>
+    </div>
+  </header>
+  <section class="story"><div lang="he" dir="rtl" data-lang="he"><h2>איך נבנו החנויות</h2><p>כל ההיקף של הכיכר מלא בחנויות, ובכל זאת האתר נשאר קל בטלפון. כך זה עובד:</p><ul><li><b>ציור לכל עסק.</b> 20 חזיתות שצוירו בבינה מלאכותית בסגנון אחד, ונכנסות לתא בבניין בפרופורציה שלהן, בלי מתיחה.</li><li><b>שלט בנפרד.</b> השלטים נכתבים בקוד ולא בתוך הציור. העברית יוצאת מדויקת, ושם מתחלף בלי לצייר מחדש.</li><li><b>שימוש חוזר.</b> אותו ציור משרת כמה תאים, כל אחד עם שלט אחר.</li><li><b>בלי חדרים בתלת־ממד.</b> ציור שטוח מאחורי העמודים נותן עומק מהרחוב, בלי המשקל של פנים אמיתיים.</li></ul><p>מעל כל חנות מוצג עיצוב מורחב של השלט, ובסצנה עצמה הוא פשוט יותר. איזו חנות עמדה איפה, רוב השמות והצבעים הם פרשנות.</p><a class="back" href="../site/?lang=he">חזרה לכיכר</a></div><div lang="en" dir="ltr" data-lang="en" hidden><h2>How the shops were made</h2><p>The whole ring of the square is lined with shops, and the site still runs lightly on a phone. This is how:</p><ul><li><b>One drawing per business.</b> 20 shopfronts drawn with AI in one style, fitted into the building's bays in their own proportions, never stretched.</li><li><b>Signs apart.</b> The signs are typeset by code, not painted into the drawing. The Hebrew comes out exact, and a name changes without redrawing.</li><li><b>Reuse.</b> One drawing serves several bays, each with its own sign.</li><li><b>No 3D interiors.</b> A flat drawing behind the columns reads as depth from the street, without the weight of real rooms.</li></ul><p>Above each shop is an extended design of its sign; in the scene it is simpler. Which shop stood where, most of the names and the colours are interpretation. The catalogue below is in Hebrew.</p><a class="back" href="../site/?lang=en">Back to the square</a></div></section>
+<script>
+  if (/[?&]lang=en\b/.test(location.search)) document.querySelectorAll(".story [data-lang]").forEach((d) => { d.hidden = d.dataset.lang !== "en"; });
+</script>
+<main class="wrap">
+    <header class="intro">
+      <div>
+        <h1>חנויות</h1>
+        <p id="summary" aria-live="polite">קטלוג חזיתות החנויות</p>
+      </div>
+      <nav class="section-links" aria-label="ניווט בקטלוג" hidden>
+        <a href="#scene-group">תצוגות Blender</a>
+        <a href="#texture-group">טקסטורות מקור</a>
+      </nav>
+    </header>
+    <p id="data-error" hidden>הקטלוג לא נטען. ודאו ש־catalog.js נמצא ליד העמוד.</p>
+    <noscript>יש להפעיל JavaScript כדי לעיין בחנויות.</noscript>
+    <section class="group" id="scene-group" aria-labelledby="scene-heading" hidden>
+      <h2 id="scene-heading">החנויות בתוך Blender</h2>
+      <div class="grid" id="scene-cards"></div>
+    </section>
+    <section class="group" id="texture-group" aria-labelledby="texture-heading" hidden>
+      <h2 id="texture-heading">טקסטורות המקור</h2>
+      <div class="grid" id="texture-cards"></div>
+    </section>
+    <footer>לחיצה על תמונה או שלט מגדילה אותם. כשבוחרים תא אחר, מוצג השלט של אותו עסק.</footer>
+  </main>
+
+  <template id="shop-template">
+    <article class="shop">
+      <button class="store-sign" type="button" hidden><img width="1536" height="240" alt="" loading="lazy"></button>
+      <button class="shot" type="button" disabled>
+        <img width="960" height="720" alt="" hidden>
+        <span class="image-fallback" hidden><strong></strong><span></span></span>
+        <span class="zoom" aria-hidden="true" hidden>הגדלה</span>
+      </button>
+      <div class="details">
+        <div class="shop-title"><h3></h3><bdi class="shop-id"></bdi></div>
+        <div class="shop-meta">
+          <span class="frame"></span>
+          <div class="bays" role="group" aria-label="תצוגות החנות"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <dialog aria-labelledby="preview-title">
+    <div class="dialog-bar">
+      <h2 id="preview-title"></h2>
+      <form method="dialog"><button class="close" type="submit" autofocus>סגירה</button></form>
+    </div>
+    <img width="960" height="720" alt="">
+  </dialog>
+
+  <script src="catalog.js"></script>
+  <script src="signs.js"></script>
+  <script>
+    const summary = document.querySelector('#summary');
+    const template = document.querySelector('#shop-template');
+    const dialog = document.querySelector('dialog');
+    const dialogImage = dialog.querySelector('img');
+    const signIndex = typeof shopSigns === 'undefined' ? {} : shopSigns;
+
+    function openPreview(title, source, alt, sign = false) {
+      dialog.querySelector('h2').textContent = title;
+      dialogImage.src = source;
+      dialogImage.alt = alt;
+      dialog.classList.toggle('sign-preview', sign);
+      dialog.showModal();
+    }
+
+    function shopCard(shop, showTexture) {
+      const article = template.content.firstElementChild.cloneNode(true);
+      const signButton = article.querySelector('.store-sign');
+      const signImage = signButton.querySelector('img');
+      const shot = article.querySelector('.shot');
+      const image = shot.querySelector('img');
+      const fallback = shot.querySelector('.image-fallback');
+      const zoom = shot.querySelector('.zoom');
+      const bays = article.querySelector('.bays');
+      const primarySign = shop.views.map(view => signIndex[view.bay]).find(Boolean);
+      let selected;
+
+      article.id = showTexture ? `texture-${shop.id}` : shop.id;
+      article.querySelector('h3').textContent = shop.name;
+      const id = article.querySelector('.shop-id');
+      id.textContent = shop.id;
+      id.title = shop.file;
+      article.querySelector('.frame').textContent = shop.frame;
+      shot.classList.toggle('texture-view', showTexture);
+      image.loading = 'lazy';
+
+      function unavailable(title, description = '') {
+        image.hidden = true;
+        shot.disabled = true;
+        zoom.hidden = true;
+        fallback.hidden = false;
+        fallback.querySelector('strong').textContent = title;
+        fallback.querySelector('span').textContent = description;
+      }
+
+      function showSign(bay) {
+        const sign = signIndex[bay] || primarySign;
+        signButton.hidden = !sign;
+        if (sign) {
+          const words = [sign.title, sign.latin, sign.subtitle].filter(Boolean).join(' · ');
+          signImage.alt = words;
+          signImage.src = sign.image;
+          signButton.setAttribute('aria-label', `הגדלת שלט ${words}`);
+        }
+      }
+
+      function showView(view) {
+        selected = view;
+        const label = showTexture ? 'טקסטורה' : `תא ${view.bay}`;
+        for (const button of bays.children) {
+          button.setAttribute('aria-pressed', String(button.textContent === view.bay));
+        }
+        showSign(view.bay);
+        fallback.hidden = true;
+        image.hidden = false;
+        shot.disabled = true;
+        zoom.hidden = true;
+        shot.setAttribute('aria-label', `הגדלת ${shop.name}, ${label}`);
+        image.alt = showTexture ? `הטקסטורה של ${shop.name}` : `${shop.name}, תא ${view.bay} בסצנת Blender`;
+        const source = showTexture ? shop.texture : view.image;
+        if (image.getAttribute('src') === source && image.complete && image.naturalWidth) {
+          shot.disabled = false;
+          zoom.hidden = false;
+        } else {
+          image.src = source;
+        }
+      }
+
+      image.addEventListener('load', () => {
+        shot.disabled = false;
+        zoom.hidden = false;
+      });
+      image.addEventListener('error', () => unavailable('התצוגה לא נטענה', showTexture ? 'טקסטורה' : `תא ${selected.bay}`));
+      shot.addEventListener('click', () => {
+        if (!selected) return;
+        openPreview(`${shop.name} · ${showTexture ? 'טקסטורה' : selected.bay}`, image.src, image.alt);
+      });
+      signImage.addEventListener('error', () => { signButton.hidden = true; });
+      signButton.addEventListener('click', () => openPreview(signImage.alt, signImage.src, signImage.alt, true));
+
+      if (showTexture) {
+        image.width = 1536;
+        image.height = 1024;
+      }
+      const views = showTexture && shop.texture ? (shop.views.length ? shop.views : [{}]) :
+                    !showTexture && shop.state === 'scene' ? shop.views : [];
+      if (views.length) {
+        for (const view of views.filter(view => view.bay)) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dir = 'ltr';
+          button.textContent = view.bay;
+          button.addEventListener('click', () => { if (selected !== view) showView(view); });
+          bays.append(button);
+        }
+        bays.hidden = showTexture && views.length < 2;
+        showView(views[0]);
+      } else {
+        bays.hidden = true;
+        showSign();
+        unavailable(showTexture ? 'חסרה טקסטורה' : 'חסר רינדור מ־Blender');
+      }
+      return article;
+    }
+
+    if (typeof shops === 'undefined') {
+      document.querySelector('#data-error').hidden = false;
+    } else {
+      const sceneCards = document.querySelector('#scene-cards');
+      const textureCards = document.querySelector('#texture-cards');
+      sceneCards.append(...shops.map(shop => shopCard(shop, false)));
+      textureCards.append(...shops.map(shop => shopCard(shop, true)));
+      summary.textContent = `${shops.length} חנויות בשתי תצוגות`;
+      document.querySelector('.section-links').hidden = false;
+      document.querySelector('#scene-group').hidden = false;
+      document.querySelector('#texture-group').hidden = false;
+    }
+  </script>
+</body>
+</html>

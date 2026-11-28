@@ -417,3 +417,14 @@ body.touring .sound-btn { z-index: 21; }                                     /* 
 .loading .enter:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .loading .enter { animation: none; } }
 .card .rights .disclaimer { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(216,199,158,.25); }
+
+/* two working pages, under the creation process: a picture, why it was built so, and the way in */
+.card .tools { margin-top: 22px; display: grid; gap: 14px; }
+.card .tools h4 { margin: 0; }
+.card a.tool { display: grid; gap: 7px; justify-items: start; padding: 10px 10px 12px; border: 1px solid var(--gold); border-radius: 12px; background: rgba(243,230,196,.07); text-decoration: none; }
+.card a.tool img { display: block; width: 100%; height: auto; max-width: 100%; max-height: none; margin: 0; aspect-ratio: 3 / 2; object-fit: cover; border: 0; border-radius: 8px; }
+.card a.tool b { font: 400 1.18rem/1.25 var(--display); color: #f3e6c4; }
+.card a.tool span { font-size: .9rem; line-height: 1.55; color: rgba(255,255,255,.76); }
+.card a.tool em { padding: 7px 18px; border-radius: 999px; background: var(--cream); color: var(--blue); font: 700 .86rem/1 var(--body); }
+@media (hover: hover) { .card a.tool:hover { background: rgba(243,230,196,.15); } }
+.card a.tool:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }

@@ -1507,7 +1507,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1795889572;
+  const BUILD = 1795890276;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -2138,6 +2138,7 @@ $("info-btn").addEventListener("click", () => openAbout());
   function openAbout() {
     // pictures with archive photographs live in about/archive (not published yet): a missing one removes its own frame
     const shot = (src, cap) => `<figure class="shot"><img src="../about/${src}.webp" alt="${cap}" loading="lazy" onerror="const li = this.closest('li'); this.parentNode.remove(); if (li && li.dataset.needs && !li.querySelector('figure')) li.remove();"><figcaption>${cap}</figcaption></figure>`;
+    const tool = (page, picture, title, text) => `<a class="tool" href="../${page}/?lang=${say("he", "en")}" target="_blank" rel="noopener"><img src="../about/${picture}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${title}</b><span>${text}</span><em>${say("לעמוד המלא", "Open the page")}</em></a>`;
     const step = (title, text, pictures, needs) => `<li${needs ? ' data-needs="1"' : ""}><h4>${title}</h4><p>${text}</p>${pictures || ""}</li>`;
     const social = (url, label, icon) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"><i class="fa-brands ${icon}" aria-hidden="true"></i></a>`;
     card.innerHTML = `<div class="head"><div><h2 id="card-title">${say("אודות הפרויקט", "About the project")}</h2><p class="by">${say("כיכר צינה (דיזנגוף), מהחנוכה ב־1938", "Zina Square (Dizengoff), from its opening in 1938")}</p></div><button class="x" id="card-x" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll">
@@ -2164,6 +2165,10 @@ $("info-btn").addEventListener("click", () => openAbout());
           shot("archive/compare_square", say("הבריכה, הגדר והטבעות. זיהוי הרחוב בתצלום הזה לא ודאי", "The pool, the fence and the rings. The street in this photograph is not identified for certain")) + shot("archive/compare_cinema", say("קולנוע כיכר דיזנגוף. התצלום מאוחר מ־1940", "Dizengoff Square Cinema. The photograph is later than 1940")), true)}
         ${step(say("אל הדפדפן", "Back to the browser"), say("הדגם יוצא בחזרה לאתר שרץ ב־Three.js, ונדחס לכ־6 מגה כדי להיטען מהר גם בטלפון. הכלים: Blender, Three.js, OpenStreetMap ו־Claude Code.", "The model is exported back to the website, which runs on Three.js, and compressed to about 6 MB so that it loads quickly on phones too. Tools: Blender, Three.js, OpenStreetMap and Claude Code."))}
       </ol>
+      <div class="tools"><h4>${say("שני עמודים מאחורי הקלעים", "Two pages from behind the scenes")}</h4>
+        ${tool("showcase-shops", "tool_shops", say("החנויות והשלטים", "The shops and their signs"), say("20 ציורים ממלאים את כל החנויות סביב הכיכר, והשלטים נכתבים בנפרד, בקוד. כך העברית מדויקת, שם מתחלף בלי לצייר מחדש, והאתר נשאר קל בטלפון.", "20 drawings fill all the shops round the square, and the signs are typeset apart, by code. The Hebrew comes out exact, a name changes without redrawing, and the site stays light on a phone."))}
+        ${tool("showcase-people", "tool_people", say("הדמויות", "The figures"), say("כל האנשים בכיכר יצאו משישה דגמים פתוחים: צבועים מחדש, עם כובעים של התקופה ופחות משולשים. עמוד בדיקה מציג כל דמות לבד, כדי לתקן לפני שהיא נכנסת לכיכר.", "Everyone in the square came out of six open models: repainted, given period hats and fewer triangles. A review page shows each figure alone, to fix it before it joins the square."))}
+      </div>
       <h3>${say("מה מדויק ומה משוער", "What is accurate and what is estimated")}</h3>
       ${$("notes").querySelector("ul").outerHTML}
       <section class="share-end"><h3>${say("נהניתם לטייל בהיסטוריה בתלת־ממד?", "Enjoyed a walk through history in 3D?")}</h3><p>${say("שתפו את הכיכר עם מי שיאהב אותה.", "Share the square with someone who will love it.")}</p><button class="share-btn" id="card-share">${say("שיתוף", "Share")}</button></section>
@@ -2187,8 +2192,9 @@ $("info-btn").addEventListener("click", () => openAbout());
   }
 
   // ---------- sharing the square: from the round button and from the end of "about" ----------
-  const SHARE = LANG_EN ? { title: "Zina Square (Dizengoff) 1940", text: "Think you know Dizengoff Square? Not like this. A 3D reconstruction of the square as it looked around 1940. Walk around it right from your phone." }
-    : { title: "כיכר צינה (דיזנגוף) 1940", text: "מכירים את כיכר דיזנגוף? לא ככה. שחזור תלת־ממדי של הכיכר כמו שנראתה סביב 1940. מסתובבים בה ישר מהטלפון." };
+  const SHARE = LANG_EN ? { title: "Zina Square (Dizengoff) 1940", text: "You've walked past Dizengoff Square a thousand times. Never seen it like this.\nBack to 1940: a fountain, white Bauhaus houses and a cinema. Sound on, turn your phone, and you're standing in the middle of the square." }
+    : { title: "כיכר צינה (דיזנגוף) 1940", text: "עברתם בדיזנגוף אלף פעם. ככה עוד לא ראיתם אותה.\nחוזרים ל־1940: מזרקה, בתי באוהאוס לבנים וקולנוע. מדליקים סאונד, מזיזים את הטלפון, ואתם עומדים באמצע הכיכר." };
+  const SHARE_URL = "https://dizingof-sqaure-1940.vercel.app/";   // always the public address, also from a copy running at home
   function copyText(text) {                                  // the clipboard API needs https or localhost
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0";
@@ -2197,7 +2203,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     return ok ? Promise.resolve() : Promise.reject(new Error("copy"));
   }
   function share(button) {
-    const url = location.origin + location.pathname.replace(/index\.html$/, "") + (LANG_EN ? "?lang=en" : "");
+    const url = SHARE_URL + (LANG_EN ? "?lang=en" : "");
     // the bar, with its hint, is out of sight while a card is open: then the pressed button says it
     const say = (text) => { if (button) button.textContent = text; else { hintEl.textContent = text; showHint(); } };
     const copy = () => copyText(SHARE.text + "\n" + url).then(() => say("הקישור הועתק"), () => say("העתיקו את הקישור משורת הכתובת"));

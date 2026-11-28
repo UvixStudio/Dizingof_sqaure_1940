@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הדמויות | כיכר צינה (דיזנגוף) 1940</title>
+<style>
+  :root { --bg: #808080; --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.22); --text: #fff; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 3; background: #3a3a3a; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  header h1 { font-size: 1.1rem; margin: 0; }
+  button { font: inherit; color: #fff; background: #5a5a5a; border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+  button:hover { background: #6a6a6a; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+  label.turn { display: flex; gap: 8px; align-items: center; }
+  #marked { font-size: .9rem; color: #ffd77a; }
+  main { padding: 0 16px 40px; }
+  h2 { font-size: 1rem; margin: 22px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .card.big { grid-column: 1 / -1; }
+  .card.bad { border-color: #ffd77a; box-shadow: 0 0 0 2px #ffd77a inset; }
+  .view canvas { display: block; width: 100%; height: 100%; }
+  .view { height: clamp(170px, 52vh, 300px); touch-action: pan-y; cursor: ew-resize; }
+  .card.big .view { height: min(76vh, 720px); }
+  .info { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 8px; align-items: center; background: var(--card); padding: 8px 10px; }
+  .info b { display: block; }
+  .info small { opacity: .8; }
+  .acts { display: flex; gap: 6px; }
+  .acts button { padding: 4px 9px; font-size: .85rem; }
+  #fail { padding: 24px; display: none; }
+</style>
+<style>
+  .story { margin: 0 auto; padding: 18px 20px 20px; width: min(100% - 2rem, 62rem); box-sizing: border-box; border-radius: 14px; background: #1d2a5a; color: #fff; font: 400 .98rem/1.65 "Heebo", "Segoe UI", Arial, sans-serif; }
+  .story h2 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.3; color: #f3dfa8; }
+  .story p { margin: 0 0 10px; color: rgba(255,255,255,.9); }
+  .story ul { margin: 0 0 14px; padding-inline-start: 1.1rem; display: grid; gap: 5px; }
+  .story b { color: #f3dfa8; }
+  .story a { color: #f3dfa8; }
+  .story .back { display: inline-block; padding: 9px 22px; border-radius: 999px; background: #f4ead0; color: #1d2a5a; font-weight: 700; text-decoration: none; }
+  .story [hidden] { display: none; }
+</style>
+<style>
+  [data-a="bad"], #marked { display: none; }
+  .story { margin-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>כל הדמויות בסצנה</h1>
+  <button id="play">עצור הליכה</button>
+  <label class="turn">סובב הכול <input id="turn" type="range" min="-180" max="180" value="0"></label>
+  <span id="marked">לא סומנו דמויות לתיקון</span>
+</header>
+<section class="story"><div lang="he" dir="rtl" data-lang="he"><h2>איך נבנו הדמויות</h2><p>כל האנשים בכיכר יצאו משישה דגמים פתוחים. כך הפכנו אותם לתושבי 1940:</p><ul><li><b>בסיס אחד, הרבה אנשים.</b> צביעה מחדש מפלטה אחת, הסרת אביזרים מודרניים והוספת כובעים. הצבעים הם פרשנות.</li><li><b>קלות לטלפון.</b> פחות משולשים, ומפת צבעים קטנה אחת לכל הדמויות.</li><li><b>תנועה בלי שלד.</b> הליכה ורכיבה נשמרות כמחזור של תנוחות שהאתר מדפדף ביניהן.</li><li><b>בדיקה אחת אחת.</b> העמוד הזה מציג כל דמות לבד, כדי לסובב, לבדוק ולתקן לפני שהיא נכנסת לכיכר.</li></ul><p>מבוסס על <a href="https://polyfork.dev/asset/audience-gentleman-base" target="_blank" rel="noopener"><bdi>Audience gentleman</bdi></a>, <a href="https://polyfork.dev/asset/human-vest-shorts-base" target="_blank" rel="noopener"><bdi>Human vest shorts</bdi></a>, <a href="https://polyfork.dev/asset/taverna-waiter-base" target="_blank" rel="noopener"><bdi>Taverna waiter</bdi></a>, <a href="https://polyfork.dev/asset/older-woman-with-a-basket-base" target="_blank" rel="noopener"><bdi>Older woman with a basket</bdi></a>, <a href="https://polyfork.dev/asset/teen-audience-member-base" target="_blank" rel="noopener"><bdi>Teen audience member</bdi></a>, <a href="https://polyfork.dev/asset/child-at-the-fun-fair-base" target="_blank" rel="noopener"><bdi>Child at the fun fair</bdi></a> מאת <a href="https://polyfork.dev" target="_blank" rel="noopener"><bdi>Polyfork</bdi></a>, ברישיון <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><bdi>CC BY 4.0</bdi></a>. הדגמים שונו.</p><a class="back" href="../site/?lang=he">חזרה לכיכר</a></div><div lang="en" dir="ltr" data-lang="en" hidden><h2>How the figures were made</h2><p>Everyone in the square came out of six openly licensed models. This is how they became people of 1940:</p><ul><li><b>One base, many people.</b> Repainted from one palette, modern props removed, period hats added. The colours are interpretation.</li><li><b>Light on phones.</b> Fewer triangles, and one small colour map for all the figures.</li><li><b>Movement without a skeleton.</b> Walking and cycling are stored as a ring of poses that the site steps through.</li><li><b>Checked one by one.</b> This page shows every figure alone, to turn it, check it and fix it before it joins the square.</li></ul><p>Based on <a href="https://polyfork.dev/asset/audience-gentleman-base" target="_blank" rel="noopener"><bdi>Audience gentleman</bdi></a>, <a href="https://polyfork.dev/asset/human-vest-shorts-base" target="_blank" rel="noopener"><bdi>Human vest shorts</bdi></a>, <a href="https://polyfork.dev/asset/taverna-waiter-base" target="_blank" rel="noopener"><bdi>Taverna waiter</bdi></a>, <a href="https://polyfork.dev/asset/older-woman-with-a-basket-base" target="_blank" rel="noopener"><bdi>Older woman with a basket</bdi></a>, <a href="https://polyfork.dev/asset/teen-audience-member-base" target="_blank" rel="noopener"><bdi>Teen audience member</bdi></a>, <a href="https://polyfork.dev/asset/child-at-the-fun-fair-base" target="_blank" rel="noopener"><bdi>Child at the fun fair</bdi></a> by <a href="https://polyfork.dev" target="_blank" rel="noopener"><bdi>Polyfork</bdi></a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><bdi>CC BY 4.0</bdi></a>. The models were changed. The labels below are in Hebrew.</p><a class="back" href="../site/?lang=en">Back to the square</a></div></section>
+<script>
+  if (/[?&]lang=en\b/.test(location.search)) document.querySelectorAll(".story [data-lang]").forEach((d) => { d.hidden = d.dataset.lang !== "en"; });
+</script>
+
+<p id="fail">הדמויות לא נטענו. נסו לרענן את הדף.</p>
+<main id="main"></main>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/GLTFLoader.js"></script>
+<script>
+(async function () {
+  const GROUPS = [
+    ["הולכים", { couple: "זוג", man_walk: "גבר", family: "אמא וילדה", friends: "שתי חברות", boy_walk: "ילד", mother_0: "אמא עם עגלה לבנה", mother_1: "אמא עם עגלה קרם" }],
+    ["על אופניים", { cyclist: "רוכב", kidbike_0: "ילד, אופניים שחורים", kidbike_1: "ילד, אופניים אדומים" }],
+    ["עומדים", { listen_elder: "מאזינה מבוגרת", listen_gent: "מאזין בחליפה", listen_girl: "ילדה מאזינה", listen_young: "מאזינה צעירה",
+      fence_pioneer: "צעיר ליד הגדר", fence_man: "גבר ליד הגדר", stand_0: "צעירה", stand_1: "גבר בחליפה", stand_2: "ילד", stand_3: "ילדה",
+      stand_4: "מבוגרת", stand_5: "פועל", accordion: "נגן אקורדיון" }],
+    ["יושבים", { genia: "ג'ניה אוורבוך", sit_0: "צעירה", sit_1: "גבר בחליפה", sit_2: "מבוגרת", sit_3: "ילדה", sit_4: "צעירה בירוק",
+      sit_5: "גבר בחולצה", sit_6: "צעירה בכובע", sit_7: "ילד" }]
+  ];
+  if (location.protocol === "file:") {                       // opened as a file, the browser may not read the models
+    const msg = document.getElementById("fail");
+    msg.textContent = "הדף נפתח כקובץ ולכן הדמויות לא נטענות. לפתוח אותו מהאתר.";
+    msg.style.display = "block"; return;
+  }
+  const stamp = Date.now();
+  let info, gltf, rings = [];
+  try {
+    info = await (await fetch("lineup.json?t=" + stamp)).json();
+    gltf = await new Promise((ok, no) => new THREE.GLTFLoader().load("lineup.glb?t=" + stamp, ok, undefined, no));
+    let buf = await (await fetch("../people_walk.json.gz?t=" + stamp)).arrayBuffer();
+    const sig = new Uint8Array(buf, 0, 2);
+    if (sig[0] === 0x1f && sig[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    rings = JSON.parse(new TextDecoder().decode(buf));
+  } catch (e) { console.error(e); document.getElementById("fail").style.display = "block"; return; }
+
+  // one hidden WebGL renderer draws each figure, the picture is then copied onto the card's own flat canvas,
+  // so nothing ever covers the page
+  const complain = (text) => { const msg = document.getElementById("fail"); msg.textContent = text; msg.style.display = "block"; };
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+  catch (e) { console.error(e); complain("הדפדפן לא הצליח להפעיל תלת־ממד (WebGL). לסגור לשוניות אחרות ולרענן, או לפתוח בדפדפן אחר."); return; }
+  renderer.setClearColor(0x8a8a8a, 1); renderer.setScissorTest(true);
+  renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); complain("הדפדפן עצר את התלת־ממד. לסגור לשוניות כבדות ולרענן את הדף."); });
+  const size = { w: 0, h: 0 };
+
+  // one pose per geometry, as web/people_walk.js does in the site
+  function poses(base) {
+    const ring = rings[Math.round(base.attributes.uv2.getY(0))];
+    if (!ring) return null;
+    const raw = atob(ring.data), size = ring.verts * 3, at = new Int16Array(ring.frames * size);
+    for (let i = 0; i < at.length; i++) at[i] = raw.charCodeAt(2 * i) | (raw.charCodeAt(2 * i + 1) << 8);
+    for (let i = size; i < at.length; i++) at[i] += at[i - size];
+    const uv2 = base.attributes.uv2, count = base.attributes.position.count;
+    const list = Array.from({ length: ring.frames }, (_, k) => {
+      const pos = new Float32Array(count * 3);
+      for (let j = 0; j < count; j++) {
+        const v = k * size + Math.round(uv2.getX(j)) * 3;
+        pos[j * 3] = at[v] / 1024; pos[j * 3 + 1] = at[v + 1] / 1024; pos[j * 3 + 2] = at[v + 2] / 1024;
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("uv", base.attributes.uv); g.setIndex(base.index);
+      g.computeVertexNormals();
+      return g;
+    });
+    list.seconds = ring.seconds;
+    return list;
+  }
+
+  let marked = new Set();
+  try { marked = new Set(JSON.parse(localStorage.getItem("figuresToFix") || "[]")); } catch (e) { /* private window */ }
+  const cards = [], main = document.getElementById("main");
+  const summary = () => {
+    const list = cards.filter((c) => marked.has(c.key)).map((c) => c.number);
+    document.getElementById("marked").textContent = list.length ? "לתיקון: " + list.join(", ") : "לא סומנו דמויות לתיקון";
+  };
+  let number = 0;
+  GROUPS.forEach(([title, names]) => {
+    const here = Object.keys(names).filter((k) => info[k]);
+    if (!here.length) return;
+    main.insertAdjacentHTML("beforeend", `<h2>${title}</h2><div class="row"></div>`);
+    const row = main.lastElementChild;
+    here.forEach((key) => {
+      const source = gltf.scene.getObjectByName("fig_" + key);
+      if (!source) return;
+      const n = ++number, el = document.createElement("div");
+      el.className = "card" + (marked.has(key) ? " bad" : "");
+      el.innerHTML = `<div class="view"><canvas></canvas></div><div class="info"><span><b>${n}. ${names[key]}</b><small><bdi>${info[key].tris.toLocaleString()}</bdi> משולשים · ×${info[key].uses} בסצנה</small></span>
+        <span class="acts"><button type="button" data-a="big">הגדל</button><button type="button" data-a="bad" aria-pressed="${marked.has(key)}">לתיקון</button></span></div>`;
+      row.appendChild(el);
+      const material = source.material;
+      if (material.map) { material.map.encoding = THREE.LinearEncoding; material.map.needsUpdate = true; }
+      const scene = new THREE.Scene(), pivot = new THREE.Group(), mesh = new THREE.Mesh(source.geometry, material);
+      scene.add(new THREE.HemisphereLight(0xeaf2fb, 0x8d8a83, .75));
+      const sun = new THREE.DirectionalLight(0xffedd2, .75); sun.position.set(2, 4, 3); scene.add(sun);
+      source.geometry.computeBoundingBox();
+      const box = source.geometry.boundingBox, mid = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+      mesh.position.set(-mid.x, 0, -mid.z); pivot.add(mesh); scene.add(pivot);
+      if (key === "genia" || key.startsWith("sit_")) {                      // a plank where the bench seat is
+        const seat = new THREE.Mesh(new THREE.BoxGeometry(.5, .05, Math.max(.7, size.z + .15)), new THREE.MeshStandardMaterial({ color: 0x4a3a2c }));
+        seat.position.set(.08 - mid.x, .485, 0); pivot.add(seat);
+      }
+      const lo = key === "genia" || key.startsWith("sit_") ? Math.min(box.min.y, .46) : Math.min(box.min.y, 0);
+      const card = { lo, hi: box.max.y, key, number: n, el, view: el.querySelector(".view"), paper: el.querySelector("canvas").getContext("2d"), scene, pivot, mesh, size, own: 0, camera: new THREE.PerspectiveCamera(22, 1, .1, 60), list: null, phase: 0 };
+      if (source.geometry.attributes.uv2) card.list = poses(source.geometry);
+      if (card.list && card.list.seconds) {                              // standing: blend the poses, as the site does
+        const g = source.geometry.clone();
+        g.morphAttributes.position = card.list.map((p) => p.attributes.position);
+        mesh.geometry = g; mesh.material = material.clone(); mesh.material.morphTargets = true; mesh.updateMorphTargets();
+        card.idle = card.list.seconds; card.list = null; card.phase = 0;
+      }
+      cards.push(card);
+      let from = null;
+      card.view.addEventListener("pointerdown", (e) => { from = [e.clientX, card.own]; card.view.setPointerCapture(e.pointerId); });
+      card.view.addEventListener("pointermove", (e) => { if (from) card.own = from[1] + (e.clientX - from[0]) * .012; });
+      card.view.addEventListener("pointerup", () => { from = null; });
+      card.view.addEventListener("pointercancel", () => { from = null; });
+      el.querySelector('[data-a="big"]').addEventListener("click", (e) => {
+        const big = el.classList.toggle("big"); e.target.textContent = big ? "הקטן" : "הגדל";
+        if (big) el.scrollIntoView({ block: "center" });
+      });
+      el.querySelector('[data-a="bad"]').addEventListener("click", (e) => {
+        marked.has(key) ? marked.delete(key) : marked.add(key);
+        el.classList.toggle("bad", marked.has(key)); e.target.setAttribute("aria-pressed", marked.has(key));
+        try { localStorage.setItem("figuresToFix", JSON.stringify([...marked])); } catch (err) { /* private window */ }
+        summary();
+      });
+    });
+  });
+  summary();
+
+  let walking = !matchMedia("(prefers-reduced-motion: reduce)").matches, last = performance.now();
+  const play = document.getElementById("play"), turn = document.getElementById("turn");
+  play.textContent = walking ? "עצור הליכה" : "הפעל הליכה";
+  play.addEventListener("click", () => { walking = !walking; play.textContent = walking ? "עצור הליכה" : "הפעל הליכה"; });
+
+  function frame(now) {
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;      // the first frame may be stamped before `last`
+    const ratio = Math.min(devicePixelRatio || 1, 1.5), top = document.querySelector("header").getBoundingClientRect().bottom;
+    cards.forEach((c) => {
+      const r = c.view.getBoundingClientRect();
+      if (c.list && walking) c.phase = (c.phase + dt * .84) % 1;
+      if (c.idle && walking) {
+        c.phase = (c.phase + dt) % c.idle;
+        const w = c.mesh.morphTargetInfluences, n = w.length, at = c.phase / c.idle * n, a = Math.floor(at) % n;
+        w.fill(0); w[(a + 1) % n] = at - Math.floor(at); w[a] = 1 - (at - Math.floor(at));
+      }
+      if (r.bottom < top || r.top > innerHeight || !r.width) return;
+      if (c.list) c.mesh.geometry = c.list[Math.floor(c.phase * c.list.length)];
+      c.pivot.rotation.y = -Math.PI / 2 + .55 + c.own + turn.value * Math.PI / 180;
+      const w = Math.round(r.width * ratio), h = Math.round(r.height * ratio);
+      if (w > size.w || h > size.h) { size.w = Math.max(w, size.w); size.h = Math.max(h, size.h); renderer.setSize(size.w, size.h, false); }
+      const aspect = r.width / r.height, wide = Math.max(c.size.x, c.size.z) * 1.12, tall = (c.hi - c.lo) * 1.16, eye = (c.hi + c.lo) / 2;
+      const half = Math.tan(c.camera.fov * Math.PI / 360), dist = Math.max(tall / 2 / half, wide / 2 / (half * aspect)) + wide / 2;
+      c.camera.aspect = aspect; c.camera.updateProjectionMatrix();
+      c.camera.position.set(0, eye + dist * .2, dist); c.camera.lookAt(0, eye, 0);
+      renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
+      renderer.render(c.scene, c.camera);
+      const canvas = c.paper.canvas;
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      c.paper.drawImage(renderer.domElement, 0, size.h - h, w, h, 0, 0, w, h);
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
