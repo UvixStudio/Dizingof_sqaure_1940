@@ -97,7 +97,7 @@ html = rep(html, "family=Frank+Ruhl+Libre:wght@500;700", "family=Frank+Ruhl+Libr
 SITE = "https://dizingof-sqaure-1940.vercel.app"
 html = rep(html, 'property="og:url" content="%s/src/"' % SITE, 'property="og:url" content="%s/"' % SITE)
 html = rep(html, 'property="og:image:height" content="628"', 'property="og:image:height" content="630"')
-html, n = re.subn(r"/assets/og\.jpg\?v=2", "/assets/og.jpg?v=3", html)
+html, n = re.subn(r"/assets/og\.jpg\?v=2", "/assets/og.jpg?v=4", html)
 assert n == 2, ("share picture addresses", n)
 FA = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/"      # solid LinkedIn / WhatsApp marks in "about"
 html = rep(html, "</head>", '<link rel="stylesheet" href="%sfontawesome.min.css">\n<link rel="stylesheet" href="%sbrands.min.css">\n</head>' % (FA, FA))
