@@ -1,5 +1,6 @@
 // ---------- "about the project" pop-up: how it was made, what is exact, who made it ----------
   const LINKEDIN = "https://www.linkedin.com/in/meet-yuval-cohen/";
+  const FACEBOOK = "https://www.facebook.com/share/1KDwn3k6hx/";
   const WHATSAPP = "972512868309";        // international form, digits only. The number is never shown, the button opens a chat
   function openAbout() {
     // pictures with archive photographs live in about/archive (not published yet): a missing one removes its own frame
@@ -12,7 +13,7 @@
       <section class="creator">
         <div class="who"><img src="../about/yuval.webp" alt="" width="34" height="34"><h4>${say("אודות היוצר: יובל כהן", "About the creator: Yuval Cohen")}</h4></div>
         <p>${say("חוקר עולמות תלת־ממד וטכנולוגיה וחובב היסטוריה מושבע. ניסיתי להחזיר את הכיכר לחיים, כדי שאפשר יהיה לעמוד בתוכה ולגלות אותה מחדש.", "An explorer of 3D worlds and technology, and a devoted lover of history. I tried to bring the square back to life, so that you can stand inside it and discover it again.")}</p>
-        <div class="socials">${social(LINKEDIN, say("לינקדאין", "LinkedIn"), "fa-linkedin-in")}${WHATSAPP ? social("https://wa.me/" + WHATSAPP, say("וואטסאפ", "WhatsApp"), "fa-whatsapp") : ""}</div>
+        <div class="socials">${social(LINKEDIN, say("לינקדאין", "LinkedIn"), "fa-linkedin-in")}${social(FACEBOOK, say("פייסבוק", "Facebook"), "fa-facebook-f")}${WHATSAPP ? social("https://wa.me/" + WHATSAPP, say("וואטסאפ", "WhatsApp"), "fa-whatsapp") : ""}</div>
       </section>
       <h3>${say("איך זה נבנה", "How it was built")}</h3>
       <ol class="steps">
