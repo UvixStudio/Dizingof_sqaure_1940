@@ -1507,7 +1507,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1795865355;
+  const BUILD = 1795867810;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();

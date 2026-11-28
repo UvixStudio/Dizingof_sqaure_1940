@@ -93,6 +93,12 @@ html, n = re.subn(r'\s*<button class="pill" id="info-btn".*?</button>', "", html
 assert n == 1, "info button not found"
 html = rep(html, "family=Assistant:wght@400;600;700", "family=Assistant:wght@400;600;700&family=Heebo:wght@400;500;700&family=Secular+One")
 html = rep(html, "family=Frank+Ruhl+Libre:wght@500;700", "family=Frank+Ruhl+Libre:wght@500;700;900")
+# the picture of a shared link (assets/og.jpg: the rooftop view with the name plate), and the address it stands for
+SITE = "https://dizingof-sqaure-1940.vercel.app"
+html = rep(html, 'property="og:url" content="%s/src/"' % SITE, 'property="og:url" content="%s/"' % SITE)
+html = rep(html, 'property="og:image:height" content="628"', 'property="og:image:height" content="630"')
+html, n = re.subn(r"/assets/og\.jpg\?v=2", "/assets/og.jpg?v=3", html)
+assert n == 2, ("share picture addresses", n)
 FA = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/"      # solid LinkedIn / WhatsApp marks in "about"
 html = rep(html, "</head>", '<link rel="stylesheet" href="%sfontawesome.min.css">\n<link rel="stylesheet" href="%sbrands.min.css">\n</head>' % (FA, FA))
 # the project's name: Zina Square, which is Dizengoff Square today
