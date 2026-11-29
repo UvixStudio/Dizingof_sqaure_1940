@@ -8,7 +8,7 @@
   })();
   const EN_TEXT = {
     // title and loading
-    "כיכר צינה (דיזנגוף)": "Zina Square (Dizengoff)", "שחזור תלת־ממד 1940": "3D reconstruction, 1940",
+    "כיכר צינה (דיזנגוף)": "Zina Square (Dizengoff)", "שחזור תלת־ממד 1938": "3D reconstruction, 1938",
     "טוענים את הכיכר": "Loading the square", "מרכיבים את הכיכר": "Putting the square together", "מדליקים את האור": "Switching on the lights",
     "לנסות שוב": "Try again", "כניסה לכיכר": "Enter the square", "הטעינה נכשלה. בדקו את החיבור.": "Loading failed. Check your connection.",
     // the bar and its menus
@@ -16,7 +16,7 @@
     "סיבוב עם הטלפון": "Turn with phone", "יישור לצפון": "Align north", "נקודות מידע": "Stories",
     "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
     "שליטה": "Controls", "בחירת מצלמה": "Choose a camera", "מצלמות": "Cameras", "גרירה מסובבת את הסצנה": "Drag to look around",
-    "סקיצה תלת־ממדית של כיכר צינה (דיזנגוף) ב־1940": "A 3D sketch of Zina Square (Dizengoff) in 1940", "חזרה למבט הפתיחה": "Back to the opening view",
+    "סקיצה תלת־ממדית של כיכר צינה (דיזנגוף) ב־1938": "A 3D sketch of Zina Square (Dizengoff) in 1938", "חזרה למבט הפתיחה": "Back to the opening view",
     "סגירה": "Close", "סגירת החלון": "Close", "נגן את הסרטון": "Play the video",
     // the round button
     "אודות": "About", "שיתוף": "Share", "מוד לילה": "Night", "אור יום": "Daylight", "סיור היכרות": "Quick tour", "תפריט": "Menu", "תפריט: אודות, שיתוף, יום ולילה": "Menu: about, share, day and night",
@@ -43,14 +43,12 @@
     "לוחצים על הקרקע, מופיע עיגול, והולכים לשם. גוררים כדי להסתכל סביב, וגלגלת לזום.": "Click the ground, a circle appears, and you walk there. Drag to look around, scroll to zoom.",
     "ועוד": "And more", "אודות, שיתוף, יום ולילה, והסיור הזה שוב.": "About, share, day and night, and this tour again.",
     // what is exact and what is estimated (the list in the page, shown again inside "about")
-    "גרסת עבודה: המודל נבנה בבלנדר לפי תצלומים מ־1938-1940 ועדיין בתהליך.":
-      "Work in progress: the model is built in Blender from photographs of 1938 to 1940 and is still being worked on.",
-    "צורות הבניינים וכיווני הרחובות מ־OpenStreetMap, © תורמי OpenStreetMap. הדגם כולל גם מבנים שהושלמו אחרי 1940, כמו מלון גזית (1948).":
-      "Building shapes and street directions come from OpenStreetMap, © OpenStreetMap contributors. The model also includes buildings finished after 1940, such as the Gazit Hotel (1948).",
+    "שחזרנו כמה שיותר מדויק, בגבולות החומר שנשאר. המודל נבנה בבלנדר לפי תצלומים מ־1938-1940, והפריסה הוצלבה עם התוכנית של ג'ניה אוורבוך. המזרקה, טבעות הגן והכביש נמדדו מהתצלומים, בדיוק משוער. גודל הכיכר נקבע לפי OpenStreetMap, ביחס לכיכר של היום, וקרוב לנתון שבוויקיפדיה: קוטר של 66 מטר.":
+      "We rebuilt it as accurately as the surviving material allows. The model was built in Blender from photographs of 1938 to 1940, and the layout was checked against Genia Averbuch's plan. The fountain, the garden rings and the road were measured from the photographs, so their accuracy is approximate. The size of the square was set from OpenStreetMap, relative to today's square, and is close to the figure in Wikipedia: a diameter of 66 metres.",
+    "צורות הבניינים וכיווני הרחובות מ־OpenStreetMap, © תורמי OpenStreetMap. הדגם כולל גם מבנים שהושלמו אחרי 1938, כמו קולנוע אסתר (1939) ומלון גזית (1948).":
+      "Building shapes and street directions come from OpenStreetMap, © OpenStreetMap contributors. The model also includes buildings finished after 1938, such as the Esther Cinema (1939) and the Gazit Hotel (1948).",
     "קולנוע אסתר הותאם לתצלומים. החזיתות של שאר הבניינים, הצבעים והרכבים הם פרשנות.":
       "The Esther Cinema was matched to photographs. The fronts of the other buildings, the colours and the cars are interpretation.",
-    "טבעות הגן, הכביש והמזרקה נמדדו מתצלומים, בדיוק משוער.":
-      "The garden rings, the road and the fountain were measured from photographs, with approximate accuracy.",
     "שמות הבתים, שנותיהם והאדריכלים לפי ויקיפדיה. השיוך של בתי פלדמן, גרינמן ומירנברג לגוש מסוים בטבעת הוא השערה.":
       "House names, dates and architects follow Wikipedia. Placing the Feldman, Greenman and Mirenberg houses on particular blocks of the ring is a guess.",
     "שמות אקמן, קפה אמנות, בית מרקחת וגל-אור לקוחים מתצלומים ומוויקיפדיה. שלמן, ויטמן, פיינשטוק והספר הטוב היו עסקים בתל אביב, לא בהכרח בכיכר. שאר שמות החנויות הומצאו ברוח התקופה. חזיתות החנויות, מיקומן, צבעי הסככות והכרזה הגדולה הם שחזור.":
@@ -72,7 +70,7 @@
   }
   if (LANG_EN) {
     const html = document.documentElement;
-    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Square (Dizengoff) 1940";
+    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Square (Dizengoff) 1938";
     document.querySelectorAll("body > div[dir]").forEach((d) => { d.dir = "ltr"; });     // the page's right-to-left wrapper
     const swap = (s) => {
       const key = s.trim(), count = key.match(/^(\d+) מתוך (\d+)$/);

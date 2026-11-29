@@ -73,13 +73,13 @@ CREDIT = " ".join('<a href="https://polyfork.dev/asset/%s" target="_blank" rel="
                                           ("teen-audience-member-base", "Teen audience member", ","), ("child-at-the-fun-fair-base", "Child at the fun fair", "")])
 CC = '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><bdi>CC BY 4.0</bdi></a>'
 PEOPLE = story(
-    ("איך נבנו הדמויות", "כל האנשים בכיכר יצאו משישה דגמים פתוחים. כך הפכנו אותם לתושבי 1940:",
+    ("איך נבנו הדמויות", "כל האנשים בכיכר יצאו משישה דגמים פתוחים. כך הפכנו אותם לתושבי 1938:",
      [("בסיס אחד, הרבה אנשים.", "צביעה מחדש מפלטה אחת, הסרת אביזרים מודרניים והוספת כובעים. הצבעים הם פרשנות."),
       ("קלות לטלפון.", "פחות משולשים, ומפת צבעים קטנה אחת לכל הדמויות."),
       ("תנועה בלי שלד.", "הליכה ורכיבה נשמרות כמחזור של תנוחות שהאתר מדפדף ביניהן."),
       ("בדיקה אחת אחת.", "העמוד הזה מציג כל דמות לבד, כדי לסובב, לבדוק ולתקן לפני שהיא נכנסת לכיכר.")],
      "<p>מבוסס על %s מאת <a href=\"https://polyfork.dev\" target=\"_blank\" rel=\"noopener\"><bdi>Polyfork</bdi></a>, ברישיון %s. הדגמים שונו.</p>" % (CREDIT, CC)),
-    ("How the figures were made", "Everyone in the square came out of six openly licensed models. This is how they became people of 1940:",
+    ("How the figures were made", "Everyone in the square came out of six openly licensed models. This is how they became people of 1938:",
      [("One base, many people.", "Repainted from one palette, modern props removed, period hats added. The colours are interpretation."),
       ("Light on phones.", "Fewer triangles, and one small colour map for all the figures."),
       ("Movement without a skeleton.", "Walking and cycling are stored as a ring of poses that the site steps through."),
@@ -101,8 +101,8 @@ def shops():
     write(os.path.join(out, "catalog.js"), catalog)
     shutil.copyfile(os.path.join(src, "signs.js"), os.path.join(out, "signs.js"))
     page = read(os.path.join(src, "index.html"))
-    page = rep(page, "<title>חנויות | כיכר דיזנגוף 1939</title>", "<title>החנויות | כיכר צינה (דיזנגוף) 1940</title>")
-    page = rep(page, "<strong>כיכר דיזנגוף · 1939</strong>", "<strong>כיכר צינה (דיזנגוף) · 1940</strong>")
+    page = rep(page, "<title>חנויות | כיכר דיזנגוף 1939</title>", "<title>החנויות | כיכר צינה (דיזנגוף) 1938</title>")
+    page = rep(page, "<strong>כיכר דיזנגוף · 1939</strong>", "<strong>כיכר צינה (דיזנגוף) · 1938</strong>")
     page = rep(page, 'href="../people/index.html">בדיקת דמויות</a>', 'href="../showcase-people/">הדמויות</a>')
     page = rep(page, "</head>", STYLE + "</head>")
     page = rep(page, '<main class="wrap">', SHOPS + '<main class="wrap">')
@@ -117,7 +117,7 @@ def people():
     page = read(os.path.join(src, "index.html"))
     assert page.count("<title>") == 1
     head, rest = page.split("<title>")
-    page = head + "<title>הדמויות | כיכר צינה (דיזנגוף) 1940" + rest[rest.index("</title>"):]
+    page = head + "<title>הדמויות | כיכר צינה (דיזנגוף) 1938" + rest[rest.index("</title>"):]
     page = rep(page, "</head>", STYLE + """<style>
   [data-a="bad"], #marked { display: none; }
   .story { margin-top: 14px; }

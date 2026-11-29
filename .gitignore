@@ -11,10 +11,11 @@ Thumbs.db
 blender/preview/ref/
 blender/preview/*.png
 blender/preview/*_blend.jpg
-blender/preview/about/archive/
 # מוזיקת רקע: רק הקטע שבאתר נכנס למאגר
+sounds/
 blender/preview/audio/*
 !blender/preview/audio/ambient.m4a
+!blender/preview/audio/night.m4a
 blender/*.blend
 blender/*.blend1
 facelift/.server.log
@@ -24,3 +25,7 @@ blender/hdri/
 assets/people_polyfork/
 # local page for looking over the figures
 blender/preview/people/
+
+# מאחורי הקלעים: צילומי מסך ושיחות, נשאר מקומי
+BTS/
+__pycache__/

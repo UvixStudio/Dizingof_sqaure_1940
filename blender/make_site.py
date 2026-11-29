@@ -78,10 +78,9 @@ html = rep(html, '<script src="lib/three.min.js"></script>\n<script src="lib/GLT
 html = rep(html, '\n<script src="export.js"></script>', "")
 a = html.index("      <li>הבלוקים, הרווחים")
 b = html.index("      <li>נקודות המידע")
-html = html[:a] + """      <li>גרסת עבודה: המודל נבנה בבלנדר לפי תצלומים מ־1938-1940 ועדיין בתהליך.</li>
-      <li>צורות הבניינים וכיווני הרחובות מ־OpenStreetMap, © תורמי OpenStreetMap. הדגם כולל גם מבנים שהושלמו אחרי 1940, כמו מלון גזית (1948).</li>
+html = html[:a] + """      <li>שחזרנו כמה שיותר מדויק, בגבולות החומר שנשאר. המודל נבנה בבלנדר לפי תצלומים מ־1938-1940, והפריסה הוצלבה עם התוכנית של ג'ניה אוורבוך. המזרקה, טבעות הגן והכביש נמדדו מהתצלומים, בדיוק משוער. גודל הכיכר נקבע לפי OpenStreetMap, ביחס לכיכר של היום, וקרוב לנתון שבוויקיפדיה: קוטר של 66 מטר.</li>
+      <li>צורות הבניינים וכיווני הרחובות מ־OpenStreetMap, © תורמי OpenStreetMap. הדגם כולל גם מבנים שהושלמו אחרי 1938, כמו קולנוע אסתר (1939) ומלון גזית (1948).</li>
       <li>קולנוע אסתר הותאם לתצלומים. החזיתות של שאר הבניינים, הצבעים והרכבים הם פרשנות.</li>
-      <li>טבעות הגן, הכביש והמזרקה נמדדו מתצלומים, בדיוק משוער.</li>
       <li>שמות הבתים, שנותיהם והאדריכלים לפי ויקיפדיה. השיוך של בתי פלדמן, גרינמן ומירנברג לגוש מסוים בטבעת הוא השערה.</li>
       <li>שמות אקמן, קפה אמנות, בית מרקחת וגל-אור לקוחים מתצלומים ומוויקיפדיה. שלמן, ויטמן, פיינשטוק והספר הטוב היו עסקים בתל אביב, לא בהכרח בכיכר. שאר שמות החנויות הומצאו ברוח התקופה. חזיתות החנויות, מיקומן, צבעי הסככות והכרזה הגדולה הם שחזור.</li>
 """ + html[b:]
@@ -97,20 +96,24 @@ html = rep(html, "family=Frank+Ruhl+Libre:wght@500;700", "family=Frank+Ruhl+Libr
 SITE = "https://dizingof-sqaure-1940.vercel.app"
 html = rep(html, 'property="og:url" content="%s/src/"' % SITE, 'property="og:url" content="%s/"' % SITE)
 html = rep(html, 'property="og:image:height" content="628"', 'property="og:image:height" content="630"')
-html, n = re.subn(r"/assets/og\.jpg\?v=2", "/assets/og.jpg?v=4", html)
+html, n = re.subn(r"/assets/og\.jpg\?v=2", "/assets/og.jpg?v=5", html)
 assert n == 2, ("share picture addresses", n)
 FA = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/"      # solid LinkedIn / WhatsApp marks in "about"
 html = rep(html, "</head>", '<link rel="stylesheet" href="%sfontawesome.min.css">\n<link rel="stylesheet" href="%sbrands.min.css">\n</head>' % (FA, FA))
 # the project's name: Zina Square, which is Dizengoff Square today
 NAME = "כיכר צינה (דיזנגוף)"
-html = rep(html, "<title>כיכר דיזנגוף 1940</title>", "<title>%s 1940</title>" % NAME)
-html = rep(html, 'property="og:title" content="כיכר דיזנגוף 1940"', 'property="og:title" content="%s 1940"' % NAME)
+html = rep(html, "<title>כיכר דיזנגוף 1940</title>", "<title>%s 1938</title>" % NAME)
+html = rep(html, 'property="og:title" content="כיכר דיזנגוף 1940"', 'property="og:title" content="%s 1938"' % NAME)
 html, n = re.subn("(שחזור תלת־ממדי מסוגנן של |סקיצה תלת־ממדית של )כיכר דיזנגוף", lambda m: m.group(1) + NAME, html)
 assert n == 3, ("descriptions with the old name", n)
 html = rep(html, ">כיכר צינה דיזנגוף<small>", ">%s<small>" % NAME)
+# the year in the titles: the square as it was first built (facelift/ still says 1940)
+html = rep(html, "<small>שחזור תלת־ממד 1940</small></h1>", "<small>שחזור תלת־ממד 1938</small></h1>")
+html, n = re.subn("(%s(?: בתל אביב)? ב־)1940" % re.escape(NAME), r"\g<1>1938", html)
+assert n == 3, ("descriptions with the old year", n)
 html = rep(html, '<div dir="rtl">', '''<div dir="rtl">
   <div class="loading" id="loading" role="status">
-    <div class="plate">כיכר צינה (דיזנגוף)<small>שחזור תלת־ממד 1940</small></div>
+    <div class="plate">כיכר צינה (דיזנגוף)<small>שחזור תלת־ממד 1938</small></div>
     <div class="load-track"><i id="load-bar"></i></div>
     <p><span id="load-text">טוענים את הכיכר</span> <span id="load-pct" dir="ltr">0%</span></p>
     <button class="pill" id="load-again" hidden>לנסות שוב</button>
@@ -435,6 +438,7 @@ js = js[:i] + web("load.js") + """// ---------- replace the procedural geometry 
 # the opening (web/intro.js) moves the camera before it is applied, and hides what has not appeared just before drawing
 js = rep(js, "    updateCamera(dt);\n", "    introFrame(now);\n    updateCamera(dt);\n")
 js = rep(js, "    renderer.render(scene, camera);\n    requestAnimationFrame(frame);", "    introShow();\n    carLights();\n    renderer.render(scene, camera);\n    requestAnimationFrame(frame);")
+js = rep(js, "ולא בכיכר השטוחה שרואים כאן מ־1940", "ולא בכיכר השטוחה שרואים כאן מ־1938")
 # two languages (web/lang.js): it has to exist before anything is painted
 js = rep(js, "  const $ = (id) => document.getElementById(id);\n", "  const $ = (id) => document.getElementById(id);\n" + web("lang.js"))
 js = rep(js, 'x.direction = "rtl";', 'x.direction = LANG_EN ? "ltr" : "rtl";')
@@ -451,12 +455,20 @@ js = js[:a] + """  // ---------- sky: HDRI panorama, texture column = compass be
     const sg = new THREE.SphereGeometry(480, 64, 40), uv = sg.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setX(i, .75 - uv.getX(i));
     const mat = new THREE.MeshBasicMaterial({ color: HAZE, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false });
-    new THREE.TextureLoader().load("sky.jpg", (t) => {
-      t.wrapS = THREE.RepeatWrapping; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
-      mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true;
-    });
+    const drift = /[?&]noclouds\b/.test(location.search) ? null : location.search.match(/[?&]clouds=([0-9.]+)/) || [0, .6];   // degrees a second (make_clouds.py); ?noclouds : the still picture
+    const skyTex = (name, then) => new THREE.TextureLoader().load(name, (t) => { t.wrapS = THREE.RepeatWrapping; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; then(t); });
+    skyTex(drift ? "sky_base.jpg" : "sky.jpg", (t) => { mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; });
     const dome = new THREE.Mesh(sg, mat);
     dome.renderOrder = -10; sky.add(dome);
+    if (drift) {                                        // one see-through half dome that turns slowly; the sun stays where it is
+      const cg = new THREE.SphereGeometry(478, 64, 20, 0, Math.PI * 2, 0, Math.PI / 2), cuv = cg.attributes.uv;
+      for (let i = 0; i < cuv.count; i++) cuv.setX(i, .75 - cuv.getX(i));
+      const cm = new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true, fog: false, depthWrite: false, toneMapped: false, visible: false });
+      const layer = new THREE.Mesh(cg, cm), still = matchMedia("(prefers-reduced-motion: reduce)").matches, speed = +drift[1] * Math.PI / 180;
+      layer.renderOrder = -9.8; sky.add(layer);
+      skyTex("sky_clouds.webp", (t) => { cm.map = t; cm.visible = true; cm.needsUpdate = true; });
+      layer.onBeforeRender = () => { if (!still) layer.rotation.y = performance.now() / 1000 * speed; cm.color.copy(mat.color); cm.opacity = mat.opacity; };   // night and opening tint the dome; the clouds follow
+    }
   }
 
 """ + js[b:]

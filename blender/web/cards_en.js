@@ -21,7 +21,7 @@
       body: [
         "The opening titles of the television series Here We Are were filmed here, in the square. The words of the theme song were changed so that children from all over the country could feel it was about them.",
         "It is a natural choice: the square was the living room of Tel Aviv. Frames from the titles show a market stall, a caf\u00E9 with round tables and white metal chairs, and shops on the ground floor of the curved buildings. This is exactly the life the square was built for.",
-        "Note the difference: the titles were filmed in the square of the 1970s, after it had been raised above the road, not in the flat square of 1940 that you see here."
+        "Note the difference: the titles were filmed in the square of the 1970s, after it had been raised above the road, not in the flat square of 1938 that you see here."
       ],
       credit: "Source: Hebrew Wikipedia, Zina Dizengoff Square. The description of the frames comes from watching the titles.",
       links: [{ t: "The titles on YouTube", u: CARDS.video.links[0].u }, wiki]

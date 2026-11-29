@@ -366,6 +366,32 @@ html[dir="ltr"] .tour-next span { display: inline-block; transform: scaleX(-1); 
 .drop-btn[aria-controls="cam-menu"] { position: relative; }
 .bar:has(#gyro[aria-checked="true"]) .drop-btn[aria-controls="cam-menu"]::after { content: ""; position: absolute; top: -4px; inset-inline-end: -3px; width: 11px; height: 11px; border: 2px solid #fff8e6; border-radius: 50%; background: #27c45a; }
 
+/* a step's pictures: side by side and equally high on a wide screen; with an odd number the first takes a row */
+@media (min-width: 640px) {
+  .card .shots:not(:has(.slides)) { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px; margin-top: 10px; }
+  .card .shots:not(:has(.slides)) > figure.shot { flex: var(--r, 1) 1 0; min-width: 0; margin: 0; }
+  .card .shots:not(:has(.slides)) > figure.shot img { width: 100%; max-width: 100%; height: auto; max-height: none; }
+  .card .shots:not(:has(.slides)) > figure.shot:first-child:nth-last-child(odd) { flex: 0 0 100%; }
+  .card .shots:not(:has(.slides)) > figure.shot:first-child:nth-last-child(odd) img { width: auto; max-height: 17rem; }
+}
+/* the research pictures: one at a time, dots below */
+.card .steps li { min-width: 0; }
+.card .slides { margin: 10px 0 4px; max-width: 28rem; margin-inline: auto; }
+.card .slides .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 10px; background: rgba(0,0,0,.28); cursor: pointer; }
+.card .slides .track::-webkit-scrollbar { display: none; }
+.card .slides figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.card .slides figure img { display: block; box-sizing: border-box; width: 100%; height: auto; max-width: 100%; max-height: none; margin: 0; border: 0; aspect-ratio: 3 / 2; object-fit: contain; }
+.card .slides figcaption { margin: 0; padding: 6px 10px 8px; min-height: 2.7em; font-size: .82rem; line-height: 1.35; text-align: center; opacity: .88; }
+.card .slides .view { position: relative; }
+.card .slides .arrows { position: absolute; inset: 0 0 auto; aspect-ratio: 3 / 2; display: flex; justify-content: space-between; align-items: center; padding: 0 6px; pointer-events: none; }
+.card .slides .arrows button { width: 34px; height: 34px; padding: 7px; border: 1px solid rgba(232,211,164,.75); border-radius: 50%; background: rgba(20,26,56,.72); color: #e8d3a4; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.card .slides .arrows svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .card .slides .view:hover .arrows button { opacity: 1; pointer-events: auto; } }
+.card .slides .arrows button:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid #fff; }
+.card .slides .dots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+.card .slides .dots button { width: 15px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.card .slides .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); transition: background-color .2s, transform .2s; }
+.card .slides .dots button[aria-current]::before { background: #e8d3a4; transform: scale(1.2); }
 /* today against 1940: one frame and a line to drag */
 .card figure.compare { max-width: 32rem; margin-inline: auto; }
 .card .cmp { --at: 50%; position: relative; aspect-ratio: 4 / 3; overflow: hidden; direction: ltr; border: 1px solid rgba(216,199,158,.7); border-radius: 8px; background: #0b0f24; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
@@ -385,8 +411,8 @@ html[dir="ltr"] .card .cmp .tag.past { right: auto; left: 8px; }
 .card .cmp:focus-visible { outline: 2px solid #f5dfa6; outline-offset: 2px; }
 
 /* music, bottom left as on a short video: the speaker, then the artist with the title passing under it. Bare text, a soft shadow.
-   Under the windows and the bar's menus, which open over this corner */
-.sound-btn { position: fixed; z-index: 4; left: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); display: flex; align-items: center; gap: 2px; min-height: 48px; padding: 4px 6px 4px 0; border: 0; background: none; cursor: pointer;
+   One layer above the scene and under all of the interface: the bar and its menus, the windows and the tour open over it */
+.sound-btn { position: fixed; z-index: 3; left: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); display: flex; align-items: center; gap: 2px; min-height: 48px; padding: 4px 6px 4px 0; border: 0; background: none; cursor: pointer;
   color: #fff; text-align: left; text-shadow: 0 1px 2px rgba(0,0,0,.8), 0 0 9px rgba(0,0,0,.55); transition: opacity .3s ease; }
 .sound-btn[hidden] { display: none; }
 .sound-btn svg { flex: 0 0 auto; width: 24px; height: 24px; padding: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; box-sizing: content-box;
@@ -406,7 +432,14 @@ html[dir="ltr"] .card .cmp .tag.past { right: auto; left: 8px; }
 @media (max-width: 799px) { body:not(.intro):has(.hint.on) .sound-btn { opacity: 0; pointer-events: none; } }   /* a passing message needs the width */
 body.intro .sound-btn { color: var(--brown); text-shadow: 0 0 6px #ece3cc, 0 0 10px #ece3cc; }     /* on the drawing paper: brown ink */
 body.intro .sound-btn svg { filter: drop-shadow(0 0 4px #ece3cc) drop-shadow(0 0 4px #ece3cc); }
-body.touring .sound-btn { z-index: 21; }                                     /* it can be switched off during the tour too */
+@media (max-width: 799px) { body:has(.drop-btn[aria-expanded="true"]) .sound-btn { opacity: 0; visibility: hidden; } }   /* not even through a menu's glass */
+/* the caption in the player leads to the track's clip */
+.song-link { position: fixed; z-index: 3; left: 46px; bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); width: 108px; height: 48px; border-radius: 8px; }
+.song-link[hidden] { display: none; }
+.song-link:focus-visible { outline: 2px solid #fff; }
+.sound-btn.linked .now-playing b { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 800px) { .song-link { left: 56px; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); } }
+@media (max-width: 799px) { body:not(.intro):has(.hint.on) .song-link, body:has(.drop-btn[aria-expanded="true"]) .song-link { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sound-btn[aria-pressed="true"] .now-playing i { animation: none; } .sound-btn[aria-pressed="true"] .now-playing > span { -webkit-mask-image: none; mask-image: none; } }
 
 /* the door: with music, the loading veil stays until this press (web/sound.js) */

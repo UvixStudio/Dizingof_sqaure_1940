@@ -10,7 +10,7 @@
   })();
   const EN_TEXT = {
     // title and loading
-    "כיכר צינה (דיזנגוף)": "Zina Square (Dizengoff)", "שחזור תלת־ממד 1940": "3D reconstruction, 1940",
+    "כיכר צינה (דיזנגוף)": "Zina Square (Dizengoff)", "שחזור תלת־ממד 1938": "3D reconstruction, 1938",
     "טוענים את הכיכר": "Loading the square", "מרכיבים את הכיכר": "Putting the square together", "מדליקים את האור": "Switching on the lights",
     "לנסות שוב": "Try again", "כניסה לכיכר": "Enter the square", "הטעינה נכשלה. בדקו את החיבור.": "Loading failed. Check your connection.",
     // the bar and its menus
@@ -18,7 +18,7 @@
     "סיבוב עם הטלפון": "Turn with phone", "יישור לצפון": "Align north", "נקודות מידע": "Stories",
     "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
     "שליטה": "Controls", "בחירת מצלמה": "Choose a camera", "מצלמות": "Cameras", "גרירה מסובבת את הסצנה": "Drag to look around",
-    "סקיצה תלת־ממדית של כיכר צינה (דיזנגוף) ב־1940": "A 3D sketch of Zina Square (Dizengoff) in 1940", "חזרה למבט הפתיחה": "Back to the opening view",
+    "סקיצה תלת־ממדית של כיכר צינה (דיזנגוף) ב־1938": "A 3D sketch of Zina Square (Dizengoff) in 1938", "חזרה למבט הפתיחה": "Back to the opening view",
     "סגירה": "Close", "סגירת החלון": "Close", "נגן את הסרטון": "Play the video",
     // the round button
     "אודות": "About", "שיתוף": "Share", "מוד לילה": "Night", "אור יום": "Daylight", "סיור היכרות": "Quick tour", "תפריט": "Menu", "תפריט: אודות, שיתוף, יום ולילה": "Menu: about, share, day and night",
@@ -45,14 +45,12 @@
     "לוחצים על הקרקע, מופיע עיגול, והולכים לשם. גוררים כדי להסתכל סביב, וגלגלת לזום.": "Click the ground, a circle appears, and you walk there. Drag to look around, scroll to zoom.",
     "ועוד": "And more", "אודות, שיתוף, יום ולילה, והסיור הזה שוב.": "About, share, day and night, and this tour again.",
     // what is exact and what is estimated (the list in the page, shown again inside "about")
-    "גרסת עבודה: המודל נבנה בבלנדר לפי תצלומים מ־1938-1940 ועדיין בתהליך.":
-      "Work in progress: the model is built in Blender from photographs of 1938 to 1940 and is still being worked on.",
-    "צורות הבניינים וכיווני הרחובות מ־OpenStreetMap, © תורמי OpenStreetMap. הדגם כולל גם מבנים שהושלמו אחרי 1940, כמו מלון גזית (1948).":
-      "Building shapes and street directions come from OpenStreetMap, © OpenStreetMap contributors. The model also includes buildings finished after 1940, such as the Gazit Hotel (1948).",
+    "שחזרנו כמה שיותר מדויק, בגבולות החומר שנשאר. המודל נבנה בבלנדר לפי תצלומים מ־1938-1940, והפריסה הוצלבה עם התוכנית של ג'ניה אוורבוך. המזרקה, טבעות הגן והכביש נמדדו מהתצלומים, בדיוק משוער. גודל הכיכר נקבע לפי OpenStreetMap, ביחס לכיכר של היום, וקרוב לנתון שבוויקיפדיה: קוטר של 66 מטר.":
+      "We rebuilt it as accurately as the surviving material allows. The model was built in Blender from photographs of 1938 to 1940, and the layout was checked against Genia Averbuch's plan. The fountain, the garden rings and the road were measured from the photographs, so their accuracy is approximate. The size of the square was set from OpenStreetMap, relative to today's square, and is close to the figure in Wikipedia: a diameter of 66 metres.",
+    "צורות הבניינים וכיווני הרחובות מ־OpenStreetMap, © תורמי OpenStreetMap. הדגם כולל גם מבנים שהושלמו אחרי 1938, כמו קולנוע אסתר (1939) ומלון גזית (1948).":
+      "Building shapes and street directions come from OpenStreetMap, © OpenStreetMap contributors. The model also includes buildings finished after 1938, such as the Esther Cinema (1939) and the Gazit Hotel (1948).",
     "קולנוע אסתר הותאם לתצלומים. החזיתות של שאר הבניינים, הצבעים והרכבים הם פרשנות.":
       "The Esther Cinema was matched to photographs. The fronts of the other buildings, the colours and the cars are interpretation.",
-    "טבעות הגן, הכביש והמזרקה נמדדו מתצלומים, בדיוק משוער.":
-      "The garden rings, the road and the fountain were measured from photographs, with approximate accuracy.",
     "שמות הבתים, שנותיהם והאדריכלים לפי ויקיפדיה. השיוך של בתי פלדמן, גרינמן ומירנברג לגוש מסוים בטבעת הוא השערה.":
       "House names, dates and architects follow Wikipedia. Placing the Feldman, Greenman and Mirenberg houses on particular blocks of the ring is a guess.",
     "שמות אקמן, קפה אמנות, בית מרקחת וגל-אור לקוחים מתצלומים ומוויקיפדיה. שלמן, ויטמן, פיינשטוק והספר הטוב היו עסקים בתל אביב, לא בהכרח בכיכר. שאר שמות החנויות הומצאו ברוח התקופה. חזיתות החנויות, מיקומן, צבעי הסככות והכרזה הגדולה הם שחזור.":
@@ -74,7 +72,7 @@
   }
   if (LANG_EN) {
     const html = document.documentElement;
-    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Square (Dizengoff) 1940";
+    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Square (Dizengoff) 1938";
     document.querySelectorAll("body > div[dir]").forEach((d) => { d.dir = "ltr"; });     // the page's right-to-left wrapper
     const swap = (s) => {
       const key = s.trim(), count = key.match(/^(\d+) מתוך (\d+)$/);
@@ -279,12 +277,20 @@
     const sg = new THREE.SphereGeometry(480, 64, 40), uv = sg.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setX(i, .75 - uv.getX(i));
     const mat = new THREE.MeshBasicMaterial({ color: HAZE, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false });
-    new THREE.TextureLoader().load("sky.jpg", (t) => {
-      t.wrapS = THREE.RepeatWrapping; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
-      mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true;
-    });
+    const drift = /[?&]noclouds/.test(location.search) ? null : location.search.match(/[?&]clouds=([0-9.]+)/) || [0, .6];   // degrees a second (make_clouds.py); ?noclouds : the still picture
+    const skyTex = (name, then) => new THREE.TextureLoader().load(name, (t) => { t.wrapS = THREE.RepeatWrapping; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; then(t); });
+    skyTex(drift ? "sky_base.jpg" : "sky.jpg", (t) => { mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; });
     const dome = new THREE.Mesh(sg, mat);
     dome.renderOrder = -10; sky.add(dome);
+    if (drift) {                                        // one see-through half dome that turns slowly; the sun stays where it is
+      const cg = new THREE.SphereGeometry(478, 64, 20, 0, Math.PI * 2, 0, Math.PI / 2), cuv = cg.attributes.uv;
+      for (let i = 0; i < cuv.count; i++) cuv.setX(i, .75 - cuv.getX(i));
+      const cm = new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true, fog: false, depthWrite: false, toneMapped: false, visible: false });
+      const layer = new THREE.Mesh(cg, cm), still = matchMedia("(prefers-reduced-motion: reduce)").matches, speed = +drift[1] * Math.PI / 180;
+      layer.renderOrder = -9.8; sky.add(layer);
+      skyTex("sky_clouds.webp", (t) => { cm.map = t; cm.visible = true; cm.needsUpdate = true; });
+      layer.onBeforeRender = () => { if (!still) layer.rotation.y = performance.now() / 1000 * speed; cm.color.copy(mat.color); cm.opacity = mat.opacity; };   // night and opening tint the dome; the clouds follow
+    }
   }
 
   // ---------- canvas textures: street signs, ground lettering, posters ----------
@@ -1114,7 +1120,7 @@ $("info-btn").addEventListener("click", () => openAbout());
       body: [
         "הפתיח של סדרת הטלוויזיה Here We Are צולם כאן, בכיכר. מילות שיר הפתיחה שונו כדי שילדים מכל הארץ יוכלו להזדהות איתו.",
         "זו בחירה הגיונית: הכיכר הייתה הסלון של תל אביב. בפריימים של הפתיח רואים דוכן בשוק, בית קפה עם שולחנות עגולים וכיסאות מתכת לבנים, וחנויות בקומת הקרקע של הבניינים המעוגלים. זה בדיוק המרקם שהכיכר נבנתה בשבילו.",
-        "שימו לב להבדל: הפתיח צולם בכיכר של שנות ה־70, אחרי שהוגבהה מעל הכביש, ולא בכיכר השטוחה שרואים כאן מ־1940."
+        "שימו לב להבדל: הפתיח צולם בכיכר של שנות ה־70, אחרי שהוגבהה מעל הכביש, ולא בכיכר השטוחה שרואים כאן מ־1938."
       ],
       credit: "מקור: ויקיפדיה העברית, כיכר צינה דיזנגוף. התיאור של הפריימים מבוסס על צפייה בפתיח עצמו.",
       links: [
@@ -1507,7 +1513,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1795890792;
+  const BUILD = 1795972336;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -1914,10 +1920,10 @@ $("info-btn").addEventListener("click", () => openAbout());
     const photo = (name, alt, cap) => `<figure class="shot"><a href="${commons}File:${encodeURIComponent(name)}" target="_blank" rel="noopener"><img src="${commons}Special:FilePath/${encodeURIComponent(name)}?width=500" alt="${alt}" loading="lazy" onerror="this.closest('figure').remove()"></a><figcaption>${cap}</figcaption></figure>`;
     // today against 1940 in one frame. The 1940 side is our own scene, photographed from where the 2024 camera stood
     // (position solved from the pool and the kerb of the photograph: the cinema roof, 19.4 m up, 53 m east of the fountain)
-    const compare = (name) => `<figure class="compare"><div class="cmp" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="${say("השוואה בין הכיכר היום לשחזור של 1940", "The square today against the 1940 reconstruction")}">
+    const compare = (name) => `<figure class="compare"><div class="cmp" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="${say("השוואה בין הכיכר היום לשחזור של 1938", "The square today against the 1938 reconstruction")}">
         <img src="${commons}Special:FilePath/${encodeURIComponent(name)}?width=960" alt="${say("הכיכר בלילה במבט מלמעלה", "The square at night, seen from above")}" loading="lazy" draggable="false" onerror="this.closest('figure').remove()">
-        <img class="then" src="../about/then_1940_night.webp" alt="${say("אותה זווית בשחזור של 1940", "The same angle in the 1940 reconstruction")}" loading="lazy" draggable="false" onerror="this.closest('figure').remove()">
-        <span class="tag now">${say("היום · 2024", "Today · 2024")}</span><span class="tag past">${say("השחזור · 1940", "Reconstruction · 1940")}</span><i aria-hidden="true"></i></div>
+        <img class="then" src="../about/then_1940_night.webp" alt="${say("אותה זווית בשחזור של 1938", "The same angle in the 1938 reconstruction")}" loading="lazy" draggable="false" onerror="this.closest('figure').remove()">
+        <span class="tag now">${say("היום · 2024", "Today · 2024")}</span><span class="tag past">${say("השחזור · 1938", "Reconstruction · 1938")}</span><i aria-hidden="true"></i></div>
       <figcaption>${say("2024. צילום: שלמה רודד, ויקישיתוף (פיקיוויקי), <bdi>CC BY 2.5</bdi>.", "2024. Photo: Shlomo Roded, Wikimedia Commons (PikiWiki), CC BY 2.5.")} <a href="${commons}File:${encodeURIComponent(name)}" target="_blank" rel="noopener">${say("לתצלום המלא", "Full photograph")} ↗</a></figcaption></figure>`;
     const era = (year, title, text, pictures) => `<h3>${year} · ${title}</h3><p>${text}</p>${pictures || ""}`;
     CARDS.levels = {
@@ -1940,7 +1946,7 @@ $("info-btn").addEventListener("click", () => openAbout());
           photo("כיכר דיזנגוף - אתרי מורשת בתל אביב 2016 (9).jpg", say("מזרקת אגם מוארת בלילה", "Agam's fountain lit at night"), say("צולם ב־2016. צילום: Chenspec, ויקישיתוף, CC BY-SA 4.0.", "Taken in 2016. Photo: Chenspec, Wikimedia Commons, CC BY-SA 4.0.")))
         + era("2017", say("הכיכר יורדת", "The square comes down"), say("ב־2016 החליטה העירייה להחזיר את הכיכר למתכונתה המקורית. ההריסה התחילה בינואר 2017, ובנובמבר 2018 הסתיימו העבודות והפסל של אגם חזר.", "In 2016 the city decided to return the square to its original form. Demolition began in January 2017, and in November 2018 the work was finished and Agam's sculpture came back."),
           photo("PikiWiki Israel 51775 dizengoff square - period of excavations.jpg", say("הכיכר בזמן העבודות", "The square during the works"), say("2018. צילום: שאולה הייטנר, ויקישיתוף (פיקיוויקי), CC BY 2.5.", "2018. Photo: Shaula Haitner, Wikimedia Commons (PikiWiki), CC BY 2.5.")))
-        + era(say("היום", "Today"), say("שוב בגובה הרחוב", "At street level again"), say("הכיכר שוב שטוחה. התצלום נעשה מבניין קולנוע אסתר, היום מלון. גררו את הקו כדי לראות את אותה זווית בשחזור של 1940.", "The square is flat again. The photograph was taken from the Esther Cinema building, now a hotel. Drag the line to see the same angle in the 1940 reconstruction."),
+        + era(say("היום", "Today"), say("שוב בגובה הרחוב", "At street level again"), say("הכיכר שוב שטוחה. התצלום נעשה מבניין קולנוע אסתר, היום מלון. גררו את הקו כדי לראות את אותה זווית בשחזור של 1938.", "The square is flat again. The photograph was taken from the Esther Cinema building, now a hotel. Drag the line to see the same angle in the 1938 reconstruction."),
           compare("115057 zina dizengoff square day and night PikiWiki Israel.jpg")),
       credit: say("מקורות: ויקיפדיה העברית, כיכר צינה דיזנגוף. הציטוט מעיתון הארץ לפי אתר לוטוס הזהב.", "Sources: Hebrew Wikipedia, Zina Dizengoff Square. The report from Haaretz is quoted from the Golden Lotus website."),
       links: [
@@ -2002,7 +2008,7 @@ $("info-btn").addEventListener("click", () => openAbout());
       body: [
         "The opening titles of the television series Here We Are were filmed here, in the square. The words of the theme song were changed so that children from all over the country could feel it was about them.",
         "It is a natural choice: the square was the living room of Tel Aviv. Frames from the titles show a market stall, a caf\u00E9 with round tables and white metal chairs, and shops on the ground floor of the curved buildings. This is exactly the life the square was built for.",
-        "Note the difference: the titles were filmed in the square of the 1970s, after it had been raised above the road, not in the flat square of 1940 that you see here."
+        "Note the difference: the titles were filmed in the square of the 1970s, after it had been raised above the road, not in the flat square of 1938 that you see here."
       ],
       credit: "Source: Hebrew Wikipedia, Zina Dizengoff Square. The description of the frames comes from watching the titles.",
       links: [{ t: "The titles on YouTube", u: CARDS.video.links[0].u }, wiki]
@@ -2136,14 +2142,43 @@ $("info-btn").addEventListener("click", () => openAbout());
   const LINKEDIN = "https://www.linkedin.com/in/meet-yuval-cohen/";
   const FACEBOOK = "https://www.facebook.com/share/1KDwn3k6hx/";
   const WHATSAPP = "972512868309";        // international form, digits only. The number is never shown, the button opens a chat
+  // the research pictures, one at a time with dots below. They live in about/archive:
+  // where the list is missing the slider simply is not there
+  async function refSlides(box) {
+    let list;
+    try { const r = await fetch("../about/archive/ref/list.json", { cache: "no-store" }); if (!r.ok) return; list = await r.json(); } catch (e) { return; }
+    if (!box.isConnected || !list.length) return;
+    box.innerHTML = `<div class="view" dir="ltr"><div class="track">${list.map((p) => { const cap = say(p.he, p.en); return `<figure><img src="../about/archive/ref/${p.file}" alt="${esc(cap)}" loading="lazy" draggable="false"><figcaption dir="${say("rtl", "ltr")}">${esc(cap)}</figcaption></figure>`; }).join("")}</div>
+      <div class="arrows">${[["prev", "התמונה הקודמת", "Previous picture", "M14.5 5.5L8 12l6.5 6.5"], ["next", "התמונה הבאה", "Next picture", "M9.5 5.5L16 12l-6.5 6.5"]].map((a) => `<button type="button" class="${a[0]}" aria-label="${say(a[1], a[2])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[3]}"/></svg></button>`).join("")}</div></div>
+      <div class="dots" dir="ltr">${list.map((p, i) => `<button type="button" aria-label="${say("תמונה", "Picture")} ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>`;
+    box.hidden = false;
+    const track = box.querySelector(".track"), dots = Array.from(box.querySelectorAll(".dots button"));
+    let at = 0, rest = 0;                                   // rest: after a touch the pictures wait before moving by themselves
+    const mark = (i) => { at = i; dots.forEach((d, k) => d.toggleAttribute("aria-current", k === i)); };
+    const show = (i) => { const round = i < 0 || i >= list.length; mark((i + list.length) % list.length); track.scrollTo({ left: track.children[at].offsetLeft, behavior: round ? "auto" : "smooth" }); };   // from one end to the other: at once
+    const hold = () => { rest = Date.now() + 5000; };
+    dots.forEach((d, i) => d.addEventListener("click", () => { hold(); show(i); }));
+    box.querySelectorAll(".arrows button").forEach((b) => b.addEventListener("click", () => { hold(); show(at + (b.className === "next" ? 1 : -1)); }));
+    track.addEventListener("click", (e) => { const r = track.getBoundingClientRect(); hold(); show(at + (e.clientX > r.left + r.width / 2 ? 1 : -1)); });   // the half that was touched
+    ["pointerdown", "touchstart", "wheel"].forEach((t) => track.addEventListener(t, hold, { passive: true }));
+    let settle = 0;
+    track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(() => mark(Math.round(track.scrollLeft / track.clientWidth)), 90); }, { passive: true });
+    if (reduce) return;
+    const timer = setInterval(() => {
+      if (!box.isConnected || card.hidden) { clearInterval(timer); return; }
+      const r = box.getBoundingClientRect();
+      if (Date.now() > rest && r.top < innerHeight - 80 && r.bottom > 80) show(at + 1);   // only while it is on screen
+    }, 2000);
+  }
   function openAbout() {
-    // pictures with archive photographs live in about/archive (not published yet): a missing one removes its own frame
-    const shot = (src, cap) => `<figure class="shot"><img src="../about/${src}.webp" alt="${cap}" loading="lazy" onerror="const li = this.closest('li'); this.parentNode.remove(); if (li && li.dataset.needs && !li.querySelector('figure')) li.remove();"><figcaption>${cap}</figcaption></figure>`;
+    // pictures with archive photographs live in about/archive (rights not settled): a missing one removes its own frame
+    const shot = (src, cap) => `<figure class="shot"><img src="../about/${src}.webp" alt="${cap}" loading="lazy" onload="this.parentNode.style.setProperty('--r', this.naturalWidth / this.naturalHeight)" onerror="const li = this.closest('li'); this.parentNode.remove(); if (li && li.dataset.needs && !li.querySelector('figure')) li.remove();"><figcaption>${cap}</figcaption></figure>`;
     const tool = (page, picture, title, text) => `<a class="tool" href="../${page}/?lang=${say("he", "en")}" target="_blank" rel="noopener"><img src="../about/${picture}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${title}</b><span>${text}</span><em>${say("לעמוד המלא", "Open the page")}</em></a>`;
-    const step = (title, text, pictures, needs) => `<li${needs ? ' data-needs="1"' : ""}><h4>${title}</h4><p>${text}</p>${pictures || ""}</li>`;
+    const step = (title, text, pictures, needs) => `<li${needs ? ' data-needs="1"' : ""}><h4>${title}</h4><p>${text}</p>${pictures ? `<div class="shots">${pictures}</div>` : ""}</li>`;
     const social = (url, label, icon) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"><i class="fa-brands ${icon}" aria-hidden="true"></i></a>`;
     card.innerHTML = `<div class="head"><div><h2 id="card-title">${say("אודות הפרויקט", "About the project")}</h2><p class="by">${say("כיכר צינה (דיזנגוף), מהחנוכה ב־1938", "Zina Square (Dizengoff), from its opening in 1938")}</p></div><button class="x" id="card-x" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll">
       <p class="lead">${say("שחזור תלת־ממדי של הכיכר בשנים הראשונות שלה. בתוכה מחכות נקודות מידע על הרגעים והאנשים המרכזיים: לחצו על אחת מהן וגלו את הסיפור.", "A 3D reconstruction of the square in its first years. Inside it, points of information wait with the main moments and people: tap one and discover the story.")}</p>
+      <p class="lead">${say("זהו פרויקט ללא מטרות רווח: מחווה היסטורית ואמנותית, שנועדה להעביר ידע ולהציע חוויה חדשה לכל חובבי תל אביב וההיסטוריה, באשר הם.", "This is a not-for-profit project: a historical and artistic homage, made to share knowledge and offer a new experience to everyone who loves Tel Aviv and history, wherever they are.")}</p>
       <section class="creator">
         <div class="who"><img src="../about/yuval.webp" alt="" width="34" height="34"><h4>${say("אודות היוצר: יובל כהן", "About the creator: Yuval Cohen")}</h4></div>
         <p>${say("חוקר עולמות תלת־ממד וטכנולוגיה וחובב היסטוריה מושבע. ניסיתי להחזיר את הכיכר לחיים, כדי שאפשר יהיה לעמוד בתוכה ולגלות אותה מחדש.", "An explorer of 3D worlds and technology, and a devoted lover of history. I tried to bring the square back to life, so that you can stand inside it and discover it again.")}</p>
@@ -2151,20 +2186,21 @@ $("info-btn").addEventListener("click", () => openAbout());
       </section>
       <h3>${say("איך זה נבנה", "How it was built")}</h3>
       <ol class="steps">
-        ${step(say("מחקר", "Research"), say("מתי נבנתה הכיכר, מי תכנן אותה ואיך נראתה. היא נחנכה ב־26 בינואר 1938 לפי תוכנית של ג'ניה אוורבוך. נאספו עשרות תצלומים בשחור לבן מזוויות שונות, פריימים מיומן קולנוע ומודעה עירונית, ומוינו לפי תקופה: מה מתאים ל־1940 ומה מאוחר יותר.", "When the square was built, who designed it and how it looked. It opened on 26 January 1938 to a plan by Genia Averbuch. Dozens of black and white photographs from different angles were collected, with frames from a newsreel and a municipal notice, and sorted by period: what fits 1940 and what is later."))}
-        ${step(say("אז מול היום", "Then and now"), say("מפת OpenStreetMap של היום הושוותה לתצלומי התקופה: צורות הבניינים, כיווני הרחובות ושמות הבתים. ששת בנייני הטבעת סומנו A עד F, וכל אחד קיבל חזית משלו. הקולנוע הותאם לתצלומים, ושאר החזיתות הן פרשנות.", "Today's OpenStreetMap map was compared with photographs of the time: the shapes of the buildings, the directions of the streets and the names of the houses. The six buildings of the ring were marked A to F, and each got its own front. The cinema was matched to photographs; the other fronts are interpretation."),
-          shot("map", say("ששת בנייני הטבעת והרחובות. © תורמי OpenStreetMap", "The six buildings of the ring and the streets. © OpenStreetMap contributors")) + shot("archive/corners", say("סימון פינות ופרטי חזית על גבי תצלומים", "Corners and facade details marked on photographs")) + shot("archive/facades", say("חזיתות: תצלום מול הניסיון הראשון", "Facades: photograph beside the first attempt")))}
+        ${step(say("מחקר", "Research"), say("מתי נבנתה הכיכר, מי תכנן אותה ואיך נראתה. היא נחנכה ב־26 בינואר 1938 לפי תוכנית של ג'ניה אוורבוך. נאספו עשרות תצלומים בשחור לבן כמעט מכל זווית אפשרית, פריימים מיומן קולנוע ומודעה עירונית, ומוינו לפי תקופה: מה מתאים לשנים 1938-1940 ומה מאוחר יותר. מהם הבנו גם את הפרופורציות, למשל את רוחב הכבישים ביחס לכיכר.", "When the square was built, who designed it and how it looked. It opened on 26 January 1938 to a plan by Genia Averbuch. Dozens of black and white photographs from almost every possible angle were collected, with frames from a newsreel and a municipal notice, and sorted by period: what fits 1938 to 1940 and what is later. They also gave us the proportions, such as the width of the roads against the square."),
+          `<figure class="shot plan"><img src="../assets/plan.jpg" alt="${say("התוכנית של ג'ניה אוורבוך לכיכר", "Genia Averbuch's plan for the square")}" loading="lazy"><figcaption>${say("התוכנית של ג'ניה אוורבוך לכיכר, ידיעות עיריית תל אביב", "Genia Averbuch's plan for the square, Tel Aviv Municipality News")}</figcaption></figure><div class="slides" id="ref-slides" hidden></div>`)}
         ${step(say("צבע לתחושה", "Colour, for the feel"), say("תצלומים בשחור לבן נצבעו בבינה מלאכותית. הצבעים מומצאים ולא מדויקים, אבל הם נתנו תחושה של איך זה היה נראה ועזרו מאוד לשפר את הסצנה.", "Black and white photographs were coloured with AI. The colours are invented and not accurate, but they gave a feeling of how it may have looked and helped a great deal to improve the scene."),
           shot("archive/colour_square", say("למעלה התצלום, למטה הגרסה הצבועה", "Above the photograph, below the coloured version")) + shot("archive/colour_street", say("אותה פינה, בשחור לבן ובצבע", "The same corner, in black and white and in colour")))}
         ${step(say("גרסה ראשונה בדפדפן", "A first version in the browser"), say("בהתחלה הכול נבנה ישירות ב־Three.js, בקוד, בלי Blender. כך נבדקו הפריסה, המידות והתנועה בכיכר.", "At first everything was built straight in Three.js, in code, without Blender. This is how the layout, the sizes and the traffic of the square were tested."),
           shot("facelift", say("גלגולי הגרסה הראשונה, לפני ואחרי", "Stages of the first version, before and after")))}
-        ${step(say("המעבר ל־Blender", "Moving to Blender"), say("כשהבסיס ב־Three.js היה טוב מספיק, חובר Blender דרך MCP, ומשם כל השלבים נעשו בו: קודם גושים לפי המפה, אחר כך טבעות הגן, ולבסוף חזיתות באוהאוס, צמחייה, מזרקה, רכבים ואנשים.", "Once the Three.js base was good enough, Blender was connected through MCP, and every stage from then on was done in it: first blocks after the map, then the rings of the garden, and finally Bauhaus facades, planting, the fountain, cars and people."),
+        ${step(say("המעבר ל־Blender", "Moving to Blender"), say("כשהבסיס ב־Three.js היה טוב מספיק, חובר Blender דרך MCP, ומשם כל השלבים נעשו בו. לקח זמן להגיע לדיוק של הכיכר: קודם גושים לפי המפה, ואז עבודה על הבניינים אחד אחד, עד שדייקנו את הגבהים והצורות.</p><p>את מפלס הכיכר העשרנו בספסלים, במדשאות, בעצים בגדלים שונים ובעמודי רחוב, לצד טבעות הגן, המזרקה, חזיתות הבאוהאוס, הרכבים והאנשים.", "Once the Three.js base was good enough, Blender was connected through MCP, and every stage from then on was done in it. Getting the square accurate took time: first blocks after the map, then work on the buildings one by one, until their heights and shapes were right.</p><p>The ground of the square was filled with benches, lawns, trees of different sizes and street lamps, beside the rings of the garden, the fountain, the Bauhaus facades, the cars and the people."),
           shot("massing", say("הגושים הראשונים ב־Blender", "The first blocks in Blender")) + shot("early", say("הגן מתחיל לקבל צורה", "The garden takes shape")) + shot("render", say("רינדור מתוך הכיכר", "A render from inside the square")))}
+        ${step(say("אז מול היום", "Then and now"), say("זה היה השלב הראשון בשדרוג ב־Blender: להשיג דיוק, ולחבר בין מה שיש היום לבין מה שהיה, עם דגש על איך הכיכר הייתה בנויה אז. מפת OpenStreetMap של היום הושוותה לתצלומי התקופה: צורות הבניינים, כיווני הרחובות ושמות הבתים. ששת בנייני הטבעת סומנו A עד F, וכל אחד קיבל חזית משלו. הקולנוע הותאם לתצלומים, ושאר החזיתות הן פרשנות.", "This was the first stage of the rework in Blender: gaining accuracy and joining what stands today with what stood then, with the focus on how the square was built at the time. Today's OpenStreetMap map was compared with photographs of the time: the shapes of the buildings, the directions of the streets and the names of the houses. The six buildings of the ring were marked A to F, and each got its own front. The cinema was matched to photographs; the other fronts are interpretation."),
+          shot("map", say("ששת בנייני הטבעת והרחובות. © תורמי OpenStreetMap", "The six buildings of the ring and the streets. © OpenStreetMap contributors")) + shot("archive/corners", say("סימון פינות ופרטי חזית על גבי תצלומים", "Corners and facade details marked on photographs")) + shot("archive/facades", say("חזיתות: תצלום מול הניסיון הראשון", "Facades: photograph beside the first attempt")))}
         ${step(say("מדידה מתוך תצלומים", "Measuring from photographs"), say("מצלמה וירטואלית הותאמה לזווית של תצלום, ורשת וקווים הונחו עליו עד שהתיישבו. כך יצאו בריכה ברדיוס של כ־8.4 מטר ומדשאה פנימית עד כ־16 מטר.", "A virtual camera was matched to the angle of a photograph, and a grid and lines were laid over it until they sat right. This gave a pool with a radius of about 8.4 metres and an inner lawn reaching about 16 metres."),
           shot("archive/measure", say("קווי המדידה, על תצלום מאוחר מ־1940", "Measuring lines, on a photograph later than 1940")) + shot("archive/grid_square", say("רשת מדידה על תצלום המזרקה", "Measuring grid on the photograph of the fountain")) + shot("archive/grid_cinema", say("רשת מדידה על תצלום הקולנוע", "Measuring grid on the photograph of the cinema")))}
         ${step(say("תצלום מול שחזור", "Photograph and reconstruction"), say("אותה זווית מצלמה: למעלה התצלום, למטה השחזור. כך רואים מה כבר דומה ומה עוד לא.", "The same camera angle: the photograph above, the reconstruction below. It shows what is already alike and what is not yet."),
           shot("archive/compare_square", say("הבריכה, הגדר והטבעות. זיהוי הרחוב בתצלום הזה לא ודאי", "The pool, the fence and the rings. The street in this photograph is not identified for certain")) + shot("archive/compare_cinema", say("קולנוע כיכר דיזנגוף. התצלום מאוחר מ־1940", "Dizengoff Square Cinema. The photograph is later than 1940")), true)}
-        ${step(say("אל הדפדפן", "Back to the browser"), say("הדגם יוצא בחזרה לאתר שרץ ב־Three.js, ונדחס לכ־6 מגה כדי להיטען מהר גם בטלפון. הכלים: Blender, Three.js, OpenStreetMap ו־Claude Code.", "The model is exported back to the website, which runs on Three.js, and compressed to about 6 MB so that it loads quickly on phones too. Tools: Blender, Three.js, OpenStreetMap and Claude Code."))}
+        ${step(say("הקמת חנויות, דמויות ומכוניות: חיסכון במשאבים", "Building shops, figures and cars: saving resources"), say("במקום לבנות בתלת־ממד אינספור חנויות, כל חנות היא משטח שטוח בחזית. סרקנו את קומות הקרקע האפורות ויצרנו קובצי JSON עם המידות, גבולות הגזרה והסגנון, ולפיהם Codex צייר 20 חזיתות שממלאות את כל הטבעת. השלטים שמעליהן נכתבים בנפרד, בקוד.</p><p>גם את הדמויות לא יצרנו אחת אחת מאפס: מהספרייה החינמית Polyfork דגמנו כמה גברים, נשים וילדים, והתאמנו אותם לתקופה בלבוש, בצבעים ובכובעים, וגם בתנועה. כך נוצר קהל מגוון.</p><p>גם המכוניות נולדו מאיסוף לא מעט תמונות רפרנס מאותן שנים: מכוניות, אוטובוסים ועגלה. קודם הן נבנו ב־Blender, ואחר כך הוחלקו ושופרו, כולל פנסים שנדלקים בלילה. הצבעים הם פרשנות.</p><p>כל זה חוסך משאבים: הדגם כולו נדחס לכ־6 מגה ונטען מהר גם בטלפון. הכלים: Blender, Three.js, OpenStreetMap, Claude Code ו־Codex.", "Instead of modelling endless shops in 3D, each shop is a flat panel on the front. We scanned the grey ground floors and wrote JSON files with the sizes, the cut lines and the style, and from them Codex drew 20 fronts that fill the whole ring. The signs above them are typeset apart, by code.</p><p>The figures were not made one by one from nothing either: we took a few men, women and children from the free Polyfork library and fitted them to the period in clothes, colours and hats, and in movement. This gives a varied crowd.</p><p>The cars too came from collecting a good number of reference pictures from those years: cars, buses and a cart. They were first built in Blender, then smoothed and improved, with lamps that light up at night. The colours are interpretation.</p><p>All this saves resources: the whole model is compressed to about 6 MB, so it loads quickly on phones too. Tools: Blender, Three.js, OpenStreetMap, Claude Code and Codex."))}
       </ol>
       <div class="tools"><h4>${say("שני עמודים מאחורי הקלעים", "Two pages from behind the scenes")}</h4>
         ${tool("showcase-shops", "tool_shops", say("החנויות והשלטים", "The shops and their signs"), say("20 ציורים ממלאים את כל החנויות סביב הכיכר, והשלטים נכתבים בנפרד, בקוד. כך העברית מדויקת, שם מתחלף בלי לצייר מחדש, והאתר נשאר קל בטלפון.", "20 drawings fill all the shops round the square, and the signs are typeset apart, by code. The Hebrew comes out exact, a name changes without redrawing, and the site stays light on a phone."))}
@@ -2184,17 +2220,19 @@ $("info-btn").addEventListener("click", () => openAbout());
         <li>${say("איורי חזיתות החנויות והגרסאות הצבועות של התצלומים נוצרו בבינה מלאכותית.", "The shopfront illustrations and the coloured versions of the photographs were made with AI.")}</li>
       </ul>
       <p class="credit">${say("הדמויות מבוססות על הדגמים", "The figures are based on the models")} <a href="https://polyfork.dev/asset/audience-gentleman-base" target="_blank" rel="noopener"><bdi>Audience gentleman</bdi></a>, <a href="https://polyfork.dev/asset/human-vest-shorts-base" target="_blank" rel="noopener"><bdi>Human vest shorts</bdi></a>, <a href="https://polyfork.dev/asset/taverna-waiter-base" target="_blank" rel="noopener"><bdi>Taverna waiter</bdi></a>, <a href="https://polyfork.dev/asset/older-woman-with-a-basket-base" target="_blank" rel="noopener"><bdi>Older woman with a basket</bdi></a>, <a href="https://polyfork.dev/asset/teen-audience-member-base" target="_blank" rel="noopener"><bdi>Teen audience member</bdi></a>, <a href="https://polyfork.dev/asset/child-at-the-fun-fair-base" target="_blank" rel="noopener"><bdi>Child at the fun fair</bdi></a> ${say("מאת", "by")} <a href="https://polyfork.dev" target="_blank" rel="noopener"><bdi>Polyfork</bdi></a>, ${say("ברישיון", "licensed")} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><bdi>CC BY 4.0</bdi></a>. ${say("הדגמים שונו: צבעים, לבוש, כובעים, תנוחות והפחתת פרטים", "The models were changed: colours, clothes, hats, poses and less detail")}.</p>
-      ${$("sound-btn").hidden ? "" : `<p class="credit">${say("מוזיקת רקע", "Background music")}: <bdi>${MUSIC.title}, ${MUSIC.artist}</bdi></p>`}
-      <p class="credit disclaimer">${say("פרויקט לימודי והיסטורי בלבד, ללא מטרות רווח, כמחווה לתל אביב של 1940. כל החומרים של אחרים שמשולבים באתר ובסצנה, ובהם תצלומים, סרטים, תוכניות, כרזות, מוזיקה, מפות, דגמים, איורים וגופנים, שייכים לבעליהם המקוריים, והזכויות בהם שמורות להם. חומרים ברישיון פתוח מוצגים לפי תנאי הרישיון. השימוש בחומרים אינו טענה לבעלות עליהם. בעלי זכויות שמבקשים לתקן קרדיט או להסיר חומר מוזמנים לפנות בוואטסאפ שבראש החלון, והבקשה תטופל.", "A project for study and history only, not for profit, made as a homage to the Tel Aviv of 1940. All third-party material in this website and its scene, including photographs, films, plans, posters, music, maps, models, illustrations and fonts, belongs to its original owners, who keep the rights in it. Openly licensed material is shown under the terms of its licence. Using material is not a claim to own it. Rights holders who want a credit corrected or material removed are welcome to write on WhatsApp using the button near the top of this window, and the request will be handled.")}</p></section>
+      ${$("sound-btn").hidden ? "" : `<p class="credit">${say("מוזיקת רקע", "Background music")}: <a href="${MUSIC.url}" target="_blank" rel="noopener"><bdi>${MUSIC.title}, ${MUSIC.artist}</bdi></a></p>`}
+      ${NIGHT_MUSIC.ready ? `<p class="credit">${say("מוזיקת לילה", "Night music")}: <a href="${NIGHT_MUSIC.url}" target="_blank" rel="noopener">${NIGHT_MUSIC.title}, ${NIGHT_MUSIC.artist}</a>. ${say("מילים: חיים חפר. לחן: פרנסואה לוריס. © הד ארצי", "Words: Haim Hefer. Music: Francois Lauris. © Hed Arzi")}.</p>` : ""}
+      <p class="credit disclaimer">${say("פרויקט לימודי והיסטורי בלבד, ללא מטרות רווח, כמחווה לתל אביב של 1938. כל החומרים של אחרים שמשולבים באתר ובסצנה, ובהם תצלומים, סרטים, תוכניות, כרזות, מוזיקה, מפות, דגמים, איורים וגופנים, שייכים לבעליהם המקוריים, והזכויות בהם שמורות להם. חומרים ברישיון פתוח מוצגים לפי תנאי הרישיון. השימוש בחומרים אינו טענה לבעלות עליהם. בעלי זכויות שמבקשים לתקן קרדיט או להסיר חומר מוזמנים לפנות בוואטסאפ שבראש החלון, והבקשה תטופל.", "A project for study and history only, not for profit, made as a homage to the Tel Aviv of 1938. All third-party material in this website and its scene, including photographs, films, plans, posters, music, maps, models, illustrations and fonts, belongs to its original owners, who keep the rights in it. Openly licensed material is shown under the terms of its licence. Using material is not a claim to own it. Rights holders who want a credit corrected or material removed are welcome to write on WhatsApp using the button near the top of this window, and the request will be handled.")}</p></section>
     </div>`;
     card.hidden = false; $("veil").hidden = false; $("notes").hidden = true;
+    refSlides($("ref-slides"));
     $("card-x").addEventListener("click", closeCard); $("card-share").addEventListener("click", (e) => share(e.currentTarget)); $("card-x").focus({ preventScroll: true });
     setBar(true);
   }
 
   // ---------- sharing the square: from the round button and from the end of "about" ----------
-  const SHARE = LANG_EN ? { title: "Zina Square (Dizengoff) 1940", text: "You've walked past Dizengoff Square a thousand times. Never seen it like this.\nBack to 1940: a fountain, white Bauhaus houses and a cinema. Sound on, turn your phone, and you're standing in the middle of the square." }
-    : { title: "כיכר צינה (דיזנגוף) 1940", text: "עברתם בדיזנגוף אלף פעם. ככה עוד לא ראיתם אותה.\nחוזרים ל־1940: מזרקה, בתי באוהאוס לבנים וקולנוע. מדליקים סאונד, מזיזים את הטלפון, ואתם עומדים באמצע הכיכר." };
+  const SHARE = LANG_EN ? { title: "Zina Square (Dizengoff) 1938", text: "You've walked past Dizengoff Square a thousand times. Never seen it like this.\nAn immersive 3D reconstruction that drops you into the middle of Zina Square in 1938: the fountain, the white Bauhaus houses and the people of the time.\nWalk around the square and switch cameras: from inside it, from the pavement, from a roof, from above and even from behind a car.\nPoints of interest wait inside: who designed the square, how it changed shape over the years, and the cinema and culture that grew around it. The rest is yours to discover.\nTurn the sound on, move your phone, and you're there." }
+    : { title: "כיכר צינה (דיזנגוף) 1938", text: "עברתם בדיזנגוף אלף פעם. ככה עוד לא ראיתם אותה.\nשחזור תלת־ממדי חווייתי שזורק אתכם לאמצע כיכר צינה של 1938: המזרקה, בתי הבאוהאוס הלבנים והאנשים של אז.\nמסתובבים בכיכר ומחליפים מצלמות: מתוך הכיכר, מהמדרכה, מהגג, במבט על ואפילו מאחורי מכונית.\nבפנים מחכות נקודות עניין: מי תכננה את הכיכר, איך שינתה צורה לאורך השנים, ואיזה קולנוע ותרבות צמחו סביבה. את השאר תגלו לבד.\nמדליקים סאונד, מזיזים את הטלפון, ואתם שם." };
   const SHARE_URL = "https://dizingof-sqaure-1940.vercel.app/";   // always the public address, also from a copy running at home
   function copyText(text) {                                  // the clipboard API needs https or localhost
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
@@ -3039,35 +3077,64 @@ $("info-btn").addEventListener("click", () => openAbout());
   addEventListener("resize", () => setTimeout(tourPlace, 120));
   addEventListener("keydown", (e) => { if (TOUR.el && e.key === "Escape") { e.stopPropagation(); tourEnd(); } }, true);
   $("quick-tour").addEventListener("click", () => setTimeout(tourStart, 0));   // after the menu has closed
-// ---------- background music: a loop under the scene, with one button to switch it off ----------
+// ---------- background music: a loop under the scene (another one at night), with one button to switch it off ----------
   // The track is blender/preview/audio/ambient.m4a: the first piece of Marek Weber's "In Old Vienna", cut and turned
-  // down. Published by the owner's decision; rights holders can ask for removal (see "about"). Where the file is
+  // down. Both tracks are published by the owner's decision; rights holders can ask for removal (see "about"). Where the file is
   // missing the button never appears. The music starts with the page; most browsers refuse sound before a touch or
   // a key, and then it begins with the first one. Every new visit starts with it on, and a stop is kept for that
   // tab only. It stops while a film plays in a window, and while the page is out of sight.
-  const MUSIC = { artist: "Marek Weber", title: "In Old Vienna" };           // whose track it is: shown while it plays and in "about"
+  const MUSIC = { artist: "Marek Weber", title: "In Old Vienna",             // whose track it is: shown while it plays and in "about"
+    url: "https://www.youtube.com/watch?v=4uK5FI7s7Rg" };
+  // Night has a song of its own (audio/night.m4a, cut to begin where the singing does). Where that file is missing
+  // the day's music simply goes on into the night.
+  const NIGHT_MUSIC = { artist: say("התרנגולים", "The Roosters"), title: say("אין כמו יפו בלילות", "No Place Like Jaffa at Night"),
+    url: "https://www.youtube.com/watch?v=UQ8DC7C31Lw", ready: false };
   let musicReady = Promise.resolve(false);      // true once there is a track to play and nobody stopped it
   {
-    const TRACK = "../audio/ambient.m4a?v=4",   /* v: raise when the file changes */ btn = $("sound-btn"), card = $("card"), credit = $("now-playing");
-    credit.querySelector("b").textContent = MUSIC.artist; credit.querySelectorAll("em").forEach((e) => { e.textContent = "\u266A " + MUSIC.title; });
-    let audio = null, started = false, fade = 0, want = true;
+    const TRACK = "../audio/ambient.m4a?v=4",   /* v: raise when the file changes */ NIGHT_TRACK = "../audio/night.m4a?v=1";
+    const btn = $("sound-btn"), card = $("card"), credit = $("now-playing");
+    const link = document.createElement("a");                // lies over the caption while the night song is named there
+    link.className = "song-link"; link.target = "_blank"; link.rel = "noopener"; link.hidden = true;
+    link.setAttribute("aria-label", say("לשמיעת המקור ביוטיוב", "Hear the original on YouTube")); link.title = link.getAttribute("aria-label");
+    btn.after(link);
+    let day = null, night = null, started = false, fade = 0, want = true, dark = false, named = "";
     try { want = sessionStorage.getItem("kikarSound") !== "0"; } catch (e) { /* storage blocked: on */ }
     const filming = () => !!card.querySelector("iframe, .film");
+    const fades = (() => { const a = new Audio(); a.volume = .5; return a.volume === .5; })();      // iPhones keep volume at 1
+    function name() {                                        // whose track the player names
+      const m = dark && night ? NIGHT_MUSIC : MUSIC;
+      link.hidden = btn.hidden; link.href = m.url; btn.classList.toggle("linked", !link.hidden);
+      if (named === m.title) return;                         // writing it again would restart the running line
+      named = m.title; credit.querySelector("b").textContent = m.artist; credit.querySelectorAll("em").forEach((e) => { e.textContent = "\u266A " + m.title; });
+    }
     function draw() {
       const on = started && want, label = say(on ? "השתקת המוזיקה" : "הפעלת המוזיקה", on ? "Mute the music" : "Play the music");
       btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", label); btn.title = label;
+      name();
     }
     function apply() {                                       // what should be heard right now
-      if (!audio) return;
+      if (!day) return;
       clearInterval(fade);
-      if (!(started && want) || filming() || document.hidden) { audio.pause(); return; }
-      if (!audio.paused) { audio.volume = 1; return; }
-      audio.volume = 0;                                      // comes in softly (iPhones ignore volume: the file itself is quiet)
-      audio.play().then(() => { draw(); fade = setInterval(() => { audio.volume = Math.min(1, audio.volume + .08); if (audio.volume >= 1) clearInterval(fade); }, 80); })
-        .catch(() => { started = false; draw(); });          // not allowed yet: the next touch tries again
+      const both = [day, night].filter(Boolean), now = dark && night ? night : day;
+      if (!(started && want) || filming() || document.hidden) { both.forEach((a) => a.pause()); return; }
+      if (now.paused) {
+        now.volume = fades ? 0 : 1;                          // comes in softly (the files themselves are quiet)
+        now.play().then(draw).catch((e) => { if (e && e.name === "AbortError") return; started = false; draw(); });   // not allowed yet: the next touch tries again
+      }
+      if (!fades) { both.forEach((a) => { if (a !== now) a.pause(); }); return; }
+      fade = setInterval(() => {                             // one goes out as the other comes in
+        let busy = false;
+        both.forEach((a) => {
+          if (a !== now && a.paused) return;
+          const to = a === now ? 1 : 0;
+          if (a.volume !== to) { a.volume = clamp(a.volume + (to ? .05 : -.05), 0, 1); if (Math.abs(a.volume - to) < .01) a.volume = to; busy = true; }
+          if (!to && a.volume === 0) a.pause();
+        });
+        if (!busy) clearInterval(fade);
+      }, 110);
     }
     const first = (e) => {
-      if (!audio || started || !want || (e.target.closest && e.target.closest("#sound-btn"))) return;
+      if (!day || started || !want || (e.target.closest && e.target.closest("#sound-btn"))) return;
       started = true; draw(); apply();
     };
     ["click", "touchend", "keydown"].forEach((n) => addEventListener(n, first, true));
@@ -3076,16 +3143,26 @@ $("info-btn").addEventListener("click", () => openAbout());
       try { sessionStorage.setItem("kikarSound", want ? "1" : "0"); } catch (e) { /* storage blocked: until a reload */ }
       draw(); apply();
     });
+    // day and night (web/night.js marks the page); every night the song starts from its beginning
+    new MutationObserver(() => {
+      const now = document.body.classList.contains("night");
+      if (now === dark) return;
+      dark = now; if (dark && night && night.paused) night.currentTime = 0;
+      draw(); apply();
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     // a film opened in the window silences the music; closing the window brings it back
     new MutationObserver(apply).observe(card, { childList: true, subtree: true });
     document.addEventListener("visibilitychange", apply);
-    musicReady = fetch(TRACK, { method: "HEAD" }).then((r) => {
-      if (!r.ok) return false;
-      audio = new Audio(); audio.preload = "none"; audio.loop = true; audio.src = TRACK;
+    const player = (src) => { const a = new Audio(); a.preload = "none"; a.loop = true; a.src = src; return a; };
+    const there = (src) => fetch(src, { method: "HEAD" }).then((r) => r.ok).catch(() => false);   // offline: no music
+    musicReady = there(TRACK).then((ok) => {
+      if (!ok) return false;
+      day = player(TRACK);
       btn.hidden = false; draw();
       if (want) { started = true; apply(); }                 // at once, where the browser allows it
+      there(NIGHT_TRACK).then((got) => { if (!got) return; night = player(NIGHT_TRACK); NIGHT_MUSIC.ready = true; draw(); apply(); });
       return want;
-    }).catch(() => false);                                   // offline: no music
+    });
   }
   // The door: browsers allow sound only after a press, so with music the loading veil waits for one (load.js).
   // The press itself starts the music, like any first touch. Not after a change of language, and not with ?nointro.
