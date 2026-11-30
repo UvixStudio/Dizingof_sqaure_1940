@@ -10,6 +10,7 @@
     { k: "walk", label: "מהמדרכה" },
     { k: "roof", label: "מהגג" },
     { k: "top", label: "מבט על" },
+    { k: "above", label: "ישר מלמעלה" },
     { k: "car", label: "מאחורי מכונית", ride: true, el: .36, fov: 62, road: [36.6, 45.2] }
   ];
   const HINT = "גרור כדי להסתובב. צביטה לזום.", HINT_TOP = "גרור כדי להקיף את הכיכר. צביטה לקרב ולהרחיק.";
@@ -28,7 +29,13 @@
   function setView(k) {
     const c = CAMS.find((x) => x.k === k);
     flight = null; stopMotion(); setPressed(k);
-    if (k === "top") { if (gyro.on || gyro.listening) gyroOff(); cam.mode = "orbit"; camera.fov = 55; camera.updateProjectionMatrix(); $("hint").textContent = HINT_TOP; return; }
+    if (k === "top" || k === "above") {
+      if (gyro.on || gyro.listening) gyroOff(); cam.mode = "orbit"; camera.fov = 55; camera.updateProjectionMatrix();
+      if (k === "above") {                                          // over the fountain, straight down, north up, the whole square in view
+        cam.above = true; cam.az = 0; cam.el = D(89.9); cam.dist = Math.min(150, 52 / (Math.tan(D(27.5)) * Math.min(1, innerWidth / innerHeight)));
+      } else if (cam.above) { cam.above = false; cam.az = D(20); cam.el = D(46); cam.dist = 135; }      // coming back down from straight above
+      $("hint").textContent = HINT_TOP; return;
+    }
     if (c.ride) {
       if (gyro.on || gyro.listening) gyroOff();
       camera.getWorldQuaternion(ride.from.quat); ride.from.pos.copy(rig.position); ride.from.fov = camera.fov;

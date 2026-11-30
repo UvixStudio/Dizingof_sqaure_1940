@@ -12,7 +12,7 @@
     "טוענים את הכיכר": "Loading the square", "מרכיבים את הכיכר": "Putting the square together", "מדליקים את האור": "Switching on the lights",
     "לנסות שוב": "Try again", "כניסה לכיכר": "Enter the square", "הטעינה נכשלה. בדקו את החיבור.": "Loading failed. Check your connection.",
     // the bar and its menus
-    "מהגג": "Rooftop", "בתוך הכיכר": "In the square", "מהמדרכה": "Sidewalk", "מבט על": "Bird's eye", "מאחורי מכונית": "Behind a car", "מבט חופשי": "Free view",
+    "מהגג": "Rooftop", "בתוך הכיכר": "In the square", "מהמדרכה": "Sidewalk", "מבט על": "Bird's eye", "ישר מלמעלה": "Straight down", "מאחורי מכונית": "Behind a car", "מבט חופשי": "Free view",
     "סיבוב עם הטלפון": "Turn with phone", "יישור לצפון": "Align north", "נקודות מידע": "Stories",
     "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
     "שליטה": "Controls", "בחירת מצלמה": "Choose a camera", "מצלמות": "Cameras", "גרירה מסובבת את הסצנה": "Drag to look around",

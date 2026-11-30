@@ -38,20 +38,18 @@
       clearInterval(fade);
       const both = [day, night].filter(Boolean), now = dark && night ? night : day;
       if (!(started && want) || filming() || document.hidden) { both.forEach((a) => a.pause()); return; }
+      // never two at once: the other one stops here and now, and only the new one fades in. A crossfade relied on the
+      // volume, and some phones ignore it while playing, so both went on together
+      both.forEach((a) => { if (a !== now) a.pause(); });
       if (now.paused) {
         now.volume = fades ? 0 : 1;                          // comes in softly (the files themselves are quiet)
         now.play().then(draw).catch((e) => { if (e && e.name === "AbortError") return; started = false; draw(); });   // not allowed yet: the next touch tries again
       }
-      if (!fades) { both.forEach((a) => { if (a !== now) a.pause(); }); return; }
-      fade = setInterval(() => {                             // one goes out as the other comes in
-        let busy = false;
-        both.forEach((a) => {
-          if (a !== now && a.paused) return;
-          const to = a === now ? 1 : 0;
-          if (a.volume !== to) { a.volume = clamp(a.volume + (to ? .05 : -.05), 0, 1); if (Math.abs(a.volume - to) < .01) a.volume = to; busy = true; }
-          if (!to && a.volume === 0) a.pause();
-        });
-        if (!busy) clearInterval(fade);
+      if (!fades) return;
+      let steps = 0;
+      fade = setInterval(() => {
+        now.volume = clamp(now.volume + .05, 0, 1);
+        if (now.volume > .99 || ++steps > 20) clearInterval(fade);
       }, 110);
     }
     const first = (e) => {

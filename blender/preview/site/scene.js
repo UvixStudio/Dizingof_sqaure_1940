@@ -14,7 +14,7 @@
     "טוענים את הכיכר": "Loading the square", "מרכיבים את הכיכר": "Putting the square together", "מדליקים את האור": "Switching on the lights",
     "לנסות שוב": "Try again", "כניסה לכיכר": "Enter the square", "הטעינה נכשלה. בדקו את החיבור.": "Loading failed. Check your connection.",
     // the bar and its menus
-    "מהגג": "Rooftop", "בתוך הכיכר": "In the square", "מהמדרכה": "Sidewalk", "מבט על": "Bird's eye", "מאחורי מכונית": "Behind a car", "מבט חופשי": "Free view",
+    "מהגג": "Rooftop", "בתוך הכיכר": "In the square", "מהמדרכה": "Sidewalk", "מבט על": "Bird's eye", "ישר מלמעלה": "Straight down", "מאחורי מכונית": "Behind a car", "מבט חופשי": "Free view",
     "סיבוב עם הטלפון": "Turn with phone", "יישור לצפון": "Align north", "נקודות מידע": "Stories",
     "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
     "שליטה": "Controls", "בחירת מצלמה": "Choose a camera", "מצלמות": "Cameras", "גרירה מסובבת את הסצנה": "Drag to look around",
@@ -842,6 +842,7 @@
     { k: "walk", label: "מהמדרכה" },
     { k: "roof", label: "מהגג" },
     { k: "top", label: "מבט על" },
+    { k: "above", label: "ישר מלמעלה" },
     { k: "car", label: "מאחורי מכונית", ride: true, el: .36, fov: 62, road: [36.6, 45.2] }
   ];
   const HINT = "גרור כדי להסתובב. צביטה לזום.", HINT_TOP = "גרור כדי להקיף את הכיכר. צביטה לקרב ולהרחיק.";
@@ -860,7 +861,13 @@
   function setView(k) {
     const c = CAMS.find((x) => x.k === k);
     flight = null; stopMotion(); setPressed(k);
-    if (k === "top") { if (gyro.on || gyro.listening) gyroOff(); cam.mode = "orbit"; camera.fov = 55; camera.updateProjectionMatrix(); $("hint").textContent = HINT_TOP; return; }
+    if (k === "top" || k === "above") {
+      if (gyro.on || gyro.listening) gyroOff(); cam.mode = "orbit"; camera.fov = 55; camera.updateProjectionMatrix();
+      if (k === "above") {                                          // over the fountain, straight down, north up, the whole square in view
+        cam.above = true; cam.az = 0; cam.el = D(89.9); cam.dist = Math.min(150, 52 / (Math.tan(D(27.5)) * Math.min(1, innerWidth / innerHeight)));
+      } else if (cam.above) { cam.above = false; cam.az = D(20); cam.el = D(46); cam.dist = 135; }      // coming back down from straight above
+      $("hint").textContent = HINT_TOP; return;
+    }
     if (c.ride) {
       if (gyro.on || gyro.listening) gyroOff();
       camera.getWorldQuaternion(ride.from.quat); ride.from.pos.copy(rig.position); ride.from.fov = camera.fov;
@@ -1513,7 +1520,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1795972336;
+  const BUILD = 1796062642;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -2217,6 +2224,7 @@ $("info-btn").addEventListener("click", () => openAbout());
         <li>${say("רשומות ההקרנה: פרויקט ירושלים סגל, סינמטק תל אביב. כרזות הסרטים: ויקישיתוף, נחלת הכלל.", "Screening records: Jerusalem Segal Project, Tel Aviv Cinematheque. Film posters: Wikimedia Commons, public domain.")}</li>
         <li>${say("מפת הבניינים והרחובות: © תורמי", "Map of buildings and streets: © contributors of")} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><bdi>OpenStreetMap</bdi></a>, ${say("רישיון ODbL", "ODbL licence")}.</li>
         <li>${say("שמיים", "Sky")}: <a href="https://polyhaven.com" target="_blank" rel="noopener"><bdi>Poly Haven</bdi></a>, ${say("רישיון CC0. תלת־ממד", "CC0 licence. 3D")}: <a href="https://threejs.org" target="_blank" rel="noopener"><bdi>Three.js</bdi></a>, ${say("רישיון MIT. אייקונים", "MIT licence. Icons")}: <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener"><bdi>Font Awesome Free</bdi></a>. ${say("גופנים: Google Fonts, רישיון OFL", "Fonts: Google Fonts, OFL licence")}.</li>
+        <li>${say("צילומי הרחפן בסרטון הפרויקט: מתוך סרטון של אחוזות החוף.", "Drone footage in the project film: from a video by Ahuzot HaHof.")}</li>
         <li>${say("איורי חזיתות החנויות והגרסאות הצבועות של התצלומים נוצרו בבינה מלאכותית.", "The shopfront illustrations and the coloured versions of the photographs were made with AI.")}</li>
       </ul>
       <p class="credit">${say("הדמויות מבוססות על הדגמים", "The figures are based on the models")} <a href="https://polyfork.dev/asset/audience-gentleman-base" target="_blank" rel="noopener"><bdi>Audience gentleman</bdi></a>, <a href="https://polyfork.dev/asset/human-vest-shorts-base" target="_blank" rel="noopener"><bdi>Human vest shorts</bdi></a>, <a href="https://polyfork.dev/asset/taverna-waiter-base" target="_blank" rel="noopener"><bdi>Taverna waiter</bdi></a>, <a href="https://polyfork.dev/asset/older-woman-with-a-basket-base" target="_blank" rel="noopener"><bdi>Older woman with a basket</bdi></a>, <a href="https://polyfork.dev/asset/teen-audience-member-base" target="_blank" rel="noopener"><bdi>Teen audience member</bdi></a>, <a href="https://polyfork.dev/asset/child-at-the-fun-fair-base" target="_blank" rel="noopener"><bdi>Child at the fun fair</bdi></a> ${say("מאת", "by")} <a href="https://polyfork.dev" target="_blank" rel="noopener"><bdi>Polyfork</bdi></a>, ${say("ברישיון", "licensed")} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><bdi>CC BY 4.0</bdi></a>. ${say("הדגמים שונו: צבעים, לבוש, כובעים, תנוחות והפחתת פרטים", "The models were changed: colours, clothes, hats, poses and less detail")}.</p>
@@ -3117,20 +3125,18 @@ $("info-btn").addEventListener("click", () => openAbout());
       clearInterval(fade);
       const both = [day, night].filter(Boolean), now = dark && night ? night : day;
       if (!(started && want) || filming() || document.hidden) { both.forEach((a) => a.pause()); return; }
+      // never two at once: the other one stops here and now, and only the new one fades in. A crossfade relied on the
+      // volume, and some phones ignore it while playing, so both went on together
+      both.forEach((a) => { if (a !== now) a.pause(); });
       if (now.paused) {
         now.volume = fades ? 0 : 1;                          // comes in softly (the files themselves are quiet)
         now.play().then(draw).catch((e) => { if (e && e.name === "AbortError") return; started = false; draw(); });   // not allowed yet: the next touch tries again
       }
-      if (!fades) { both.forEach((a) => { if (a !== now) a.pause(); }); return; }
-      fade = setInterval(() => {                             // one goes out as the other comes in
-        let busy = false;
-        both.forEach((a) => {
-          if (a !== now && a.paused) return;
-          const to = a === now ? 1 : 0;
-          if (a.volume !== to) { a.volume = clamp(a.volume + (to ? .05 : -.05), 0, 1); if (Math.abs(a.volume - to) < .01) a.volume = to; busy = true; }
-          if (!to && a.volume === 0) a.pause();
-        });
-        if (!busy) clearInterval(fade);
+      if (!fades) return;
+      let steps = 0;
+      fade = setInterval(() => {
+        now.volume = clamp(now.volume + .05, 0, 1);
+        if (now.volume > .99 || ++steps > 20) clearInterval(fade);
       }, 110);
     }
     const first = (e) => {
