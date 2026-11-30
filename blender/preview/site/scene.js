@@ -1527,7 +1527,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1796077301;
+  const BUILD = 1796079438;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -2009,19 +2009,19 @@ $("info-btn").addEventListener("click", () => openAbout());
     const p = (t) => `<p>${esc(t)}</p>`, h = (t) => `<h3>${esc(t)}</h3>`;
     const commons = (name) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name).replace(/'/g, "%27")}?width=960`;
     const shot = (file, he, en) => ({ file, he, en });
-    const own = (file, he, en) => ({ file: file + ".jpg", he: he + " מקור התצלום לא זוהה.", en: en + " The source of the picture has not been identified." });
+    const own = (file, he, en) => ({ file: file + ".jpg", he, en });
     const BUSES = [
       shot(commons("Palestine disturbances 1936. An exhibit at the Fair 'a double decker' motor bus (Tel Aviv) LOC matpc.18132.jpg"),
         "אוטובוס דו־קומתי ביריד בתל אביב, 1936. אוסף מטסון, ספריית הקונגרס, ויקישיתוף, נחלת הכלל.", "A double-decker at the Tel Aviv fair, 1936. Matson Collection, Library of Congress, Wikimedia Commons, public domain."),
-      own("doubledecker", "אוטובוס דו־קומתי מול בניין קולנוע בתל אביב.", "A double-decker by a Tel Aviv cinema."),
+      own("doubledecker", "אוטובוס דו־קומתי חולף על פני קולנוע מוגרבי, 1939. מקור: PastVu.", "A double-decker passing the Mugrabi cinema, 1939. Source: PastVu."),
       shot(commons("110277 tel aviv - magen david square PikiWiki Israel.png"),
         "כיכר מגן דוד, שנות ה־30. ישראל פרקר, פיקיוויקי, ויקישיתוף, נחלת הכלל.", "Magen David Square, 1930s. Israel Preker, PikiWiki, Wikimedia Commons, public domain."),
       shot(commons("MUGRABI SQUARE IN TEL AVIV. כיכר מוגרבי בתל אביב.D24-097.jpg"),
         "כיכר מוגרבי, 1934. צילום: זולטן קלוגר, לשכת העיתונות הממשלתית, ויקישיתוף, נחלת הכלל.", "Mugrabi Square, 1934. Photo: Zoltan Kluger, Government Press Office, Wikimedia Commons, public domain."),
-      own("driver_line4", "נהג ליד אוטובוס, קו 4.", "A driver by a bus on line 4."),
-      own("egged_station", "תחנת אוטובוסים של אגד.", "An Egged bus station."),
+      own("driver_line4", "נהג אוטובוס של המעביר, תל אביב, 1936. צילום: רודי ויסנשטיין, הצלמניה.", "A HaMaavir bus driver, Tel Aviv, 1936. Photo: Rudi Weissenstein, The PhotoHouse."),
+      own("egged_station", "תחנת אגד בתל אביב, 1938. מקור: הצלמניה.", "An Egged station in Tel Aviv, 1938. Source: The PhotoHouse."),
       own("station_sea", "חניית אוטובוסים ברחוב היורד אל הים.", "Buses parked on a street running down to the sea."),
-      own("old_green_bus", "אוטובוס ישן שנשמר, בתצלום מאוחר.", "A preserved old bus, photographed in later years.")
+      own("old_green_bus", "פורד פרגו, \"טפלה\", דגם 1942, בצבעי דרום יהודה. צילום: Egged02, פליקר, 2011.", "A 1942 Ford Fargo in the colours of Drom Yehuda. Photo: Egged02, Flickr, 2011.")
     ];
     const TICKETS = [
       shot(commons("A BUS TICKET VENDOR IN TEL AVIV. מוכרת כרטיסי אוטובוס בתל אביב.D24-043.jpg"),
@@ -2048,9 +2048,13 @@ $("info-btn").addEventListener("click", () => openAbout());
         + h(say("דן", "Dan"))
         + p(say("ב־1 בדצמבר 1945 התאחדו גלי המעביר ואיחוד רגב לקואופרטיב חדש בשם דן.",
           "On 1 December 1945 Galei HaMaavir and Ihud Regev merged into a new cooperative, Dan.")),
-      credit: say("מקורות: ויקיפדיה העברית (אגד), המכלול (דן), סוכנות הידיעות היהודית, 11.12.1936. שם הצלם והרישיון מופיעים ליד התצלומים.",
-        "Sources: Hebrew Wikipedia (Egged), Hamichlol (Dan), Jewish Telegraphic Agency, 11.12.1936. Photographers and licences are named beside the pictures."),
+      credit: say("מקורות: ויקיפדיה העברית (אגד), המכלול (דן), סוכנות הידיעות היהודית, 11.12.1936. מקורות התצלומים מופיעים לידם.",
+        "Sources: Hebrew Wikipedia (Egged), Hamichlol (Dan), Jewish Telegraphic Agency, 11.12.1936. Picture sources are named beside them."),
       links: [
+        { t: say("הצלמניה: נהג המעביר", "The PhotoHouse: HaMaavir driver"), u: "https://www.thephotohouse.co.il/products/prt-b3-16-rec-p" },
+        { t: say("הצלמניה: תחנת אגד", "The PhotoHouse: Egged station"), u: "https://www.thephotohouse.co.il/products/prt-2156-rec-l" },
+        { t: say("פליקר: הפורד הירוק", "Flickr: the green Ford"), u: "https://www.flickr.com/photos/egged02/6210021773/" },
+        { t: say("PastVu: הדו־קומתי ליד מוגרבי", "PastVu: the double-decker at Mugrabi"), u: "https://pastvu.com/p/1705637" },
         { t: say("ויקיפדיה: אגד", "Hebrew Wikipedia: Egged"), u: "https://he.wikipedia.org/wiki/%D7%90%D7%92%D7%93" },
         { t: say("המכלול: דן", "Hamichlol: Dan"), u: "https://www.hamichlol.org.il/%D7%97%D7%91%D7%A8%D7%AA_%D7%93%D7%9F" },
         { t: say("הידיעה מ־1936 על הדו־קומתי", "The 1936 report on the double-decker"), u: "https://www.jta.org/archive/double-deck-bus-tested-in-tel-aviv" }
