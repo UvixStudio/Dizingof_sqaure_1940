@@ -1527,7 +1527,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1796079438;
+  const BUILD = 1796081408;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -2267,7 +2267,7 @@ $("info-btn").addEventListener("click", () => openAbout());
       <p class="lead">${say("זהו פרויקט ללא מטרות רווח: מחווה היסטורית ואמנותית, שנועדה להעביר ידע ולהציע חוויה חדשה לכל חובבי תל אביב וההיסטוריה, באשר הם.", "This is a not-for-profit project: a historical and artistic homage, made to share knowledge and offer a new experience to everyone who loves Tel Aviv and history, wherever they are.")}</p>
       <section class="creator">
         <div class="who"><img src="../about/yuval.webp" alt="" width="34" height="34"><h4>${say("אודות היוצר: יובל כהן", "About the creator: Yuval Cohen")}</h4></div>
-        <p>${say("חוקר עולמות תלת־ממד וטכנולוגיה וחובב היסטוריה מושבע. ניסיתי להחזיר את הכיכר לחיים, כדי שאפשר יהיה לעמוד בתוכה ולגלות אותה מחדש.", "An explorer of 3D worlds and technology, and a devoted lover of history. I tried to bring the square back to life, so that you can stand inside it and discover it again.")}</p>
+        <p>${say("אוהב ליצור בתלת־ממד, חובב היסטוריה מושבע ותל אביבי. בפרויקט הזה שלושתם נפגשו: ניסיתי להחזיר את הכיכר לחיים, כדי שאפשר יהיה לעמוד בתוכה ולגלות אותה מחדש.", "I love creating in 3D, I am hooked on history and I live in Tel Aviv. In this project the three met: I tried to bring the square back to life, so that you can stand inside it and discover it again.")}</p>
         <div class="socials">${social(LINKEDIN, say("לינקדאין", "LinkedIn"), "fa-linkedin-in")}${social(FACEBOOK, say("פייסבוק", "Facebook"), "fa-facebook-f")}${WHATSAPP ? social("https://wa.me/" + WHATSAPP, say("וואטסאפ", "WhatsApp"), "fa-whatsapp") : ""}</div>
       </section>
       <h3>${say("איך זה נבנה", "How it was built")}</h3>
