@@ -28,12 +28,15 @@
   let flight = null;
   function setView(k) {
     const c = CAMS.find((x) => x.k === k);
-    flight = null; stopMotion(); setPressed(k);
+    flight = null; stopMotion(); setPressed(k); cam.spin = false;
     if (k === "top" || k === "above") {
       if (gyro.on || gyro.listening) gyroOff(); cam.mode = "orbit"; camera.fov = 55; camera.updateProjectionMatrix();
       if (k === "above") {                                          // over the fountain, straight down, north up, the whole square in view
         cam.above = true; cam.az = 0; cam.el = D(89.9); cam.dist = Math.min(150, 52 / (Math.tan(D(27.5)) * Math.min(1, innerWidth / innerHeight)));
-      } else if (cam.above) { cam.above = false; cam.az = D(20); cam.el = D(46); cam.dist = 135; }      // coming back down from straight above
+      } else {                                                      // bird's eye: the owner's angle, turning slowly round the square
+        cam.above = false; cam.az = D(333); cam.el = D(62); cam.dist = Math.min(145, 92 * Math.max(1, 1.5 * innerHeight / innerWidth));
+        cam.spin = true; cam.rest = 0;
+      }
       $("hint").textContent = HINT_TOP; return;
     }
     if (c.ride) {
@@ -206,6 +209,10 @@
     const a = reduce ? 1 : 1 - Math.exp(-dt / .045);
     const x = motion.x * a, y = motion.y * a, z = Math.abs(motion.z) < 1e-4 ? motion.z : motion.z * a;
     motion.x -= x; motion.y -= y; motion.z -= z;
+    if (cam.mode === "orbit" && cam.spin) {                         // a finger or the wheel stops the turn, which resumes after 3 s
+      if (ptrs.size || motion.vx || motion.vy || Math.abs(x) + Math.abs(z) > 1e-4) cam.rest = performance.now();
+      else if (!reduce && performance.now() - cam.rest > 3000) cam.az += D(3.5) * dt;
+    }
     if (cam.mode === "orbit") { cam.az -= x; cam.el = clamp(cam.el + y, D(8), D(88)); cam.dist = clamp(cam.dist * Math.exp(z), 18, 300); return; }
     if (cam.mode === "ride") { ride.yaw -= x; ride.el = clamp(ride.el + y, .06, 1.25); ride.dist = clamp(ride.dist * Math.exp(z), 5, 24); return; }
     if (gyro.on) rig.rotation.y += x;                                 // with sensors, dragging turns the whole scene

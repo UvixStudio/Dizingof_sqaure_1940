@@ -16,7 +16,7 @@
     // the bar and its menus
     "מהגג": "Rooftop", "בתוך הכיכר": "In the square", "מהמדרכה": "Sidewalk", "מבט על": "Bird's eye", "ישר מלמעלה": "Straight down", "מאחורי מכונית": "Behind a car", "מבט חופשי": "Free view",
     "סיבוב עם הטלפון": "Turn with phone", "יישור לצפון": "Align north", "נקודות מידע": "Stories",
-    "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
+    "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "האוטובוסים של תל אביב": "The buses of Tel Aviv", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
     "שליטה": "Controls", "בחירת מצלמה": "Choose a camera", "מצלמות": "Cameras", "גרירה מסובבת את הסצנה": "Drag to look around",
     "סקיצה תלת־ממדית של כיכר צינה (דיזנגוף) ב־1938": "A 3D sketch of Zina Square (Dizengoff) in 1938", "חזרה למבט הפתיחה": "Back to the opening view",
     "סגירה": "Close", "סגירת החלון": "Close", "נגן את הסרטון": "Play the video",
@@ -860,12 +860,15 @@
   let flight = null;
   function setView(k) {
     const c = CAMS.find((x) => x.k === k);
-    flight = null; stopMotion(); setPressed(k);
+    flight = null; stopMotion(); setPressed(k); cam.spin = false;
     if (k === "top" || k === "above") {
       if (gyro.on || gyro.listening) gyroOff(); cam.mode = "orbit"; camera.fov = 55; camera.updateProjectionMatrix();
       if (k === "above") {                                          // over the fountain, straight down, north up, the whole square in view
         cam.above = true; cam.az = 0; cam.el = D(89.9); cam.dist = Math.min(150, 52 / (Math.tan(D(27.5)) * Math.min(1, innerWidth / innerHeight)));
-      } else if (cam.above) { cam.above = false; cam.az = D(20); cam.el = D(46); cam.dist = 135; }      // coming back down from straight above
+      } else {                                                      // bird's eye: the owner's angle, turning slowly round the square
+        cam.above = false; cam.az = D(333); cam.el = D(62); cam.dist = Math.min(145, 92 * Math.max(1, 1.5 * innerHeight / innerWidth));
+        cam.spin = true; cam.rest = 0;
+      }
       $("hint").textContent = HINT_TOP; return;
     }
     if (c.ride) {
@@ -1038,6 +1041,10 @@
     const a = reduce ? 1 : 1 - Math.exp(-dt / .045);
     const x = motion.x * a, y = motion.y * a, z = Math.abs(motion.z) < 1e-4 ? motion.z : motion.z * a;
     motion.x -= x; motion.y -= y; motion.z -= z;
+    if (cam.mode === "orbit" && cam.spin) {                         // a finger or the wheel stops the turn, which resumes after 3 s
+      if (ptrs.size || motion.vx || motion.vy || Math.abs(x) + Math.abs(z) > 1e-4) cam.rest = performance.now();
+      else if (!reduce && performance.now() - cam.rest > 3000) cam.az += D(3.5) * dt;
+    }
     if (cam.mode === "orbit") { cam.az -= x; cam.el = clamp(cam.el + y, D(8), D(88)); cam.dist = clamp(cam.dist * Math.exp(z), 18, 300); return; }
     if (cam.mode === "ride") { ride.yaw -= x; ride.el = clamp(ride.el + y, .06, 1.25); ride.dist = clamp(ride.dist * Math.exp(z), 5, 24); return; }
     if (gyro.on) rig.rotation.y += x;                                 // with sensors, dragging turns the whole scene
@@ -1520,7 +1527,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1796062642;
+  const BUILD = 1796077301;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -1992,6 +1999,74 @@ $("info-btn").addEventListener("click", () => openAbout());
       e.preventDefault(); place(el, Number(el.getAttribute("aria-valuenow")) + step);
     });
   }
+// ---------- point of interest: the city's buses, HaMaavir, Egged and Dan ----------
+  // Facts checked on 30.11.2026: HaMaavir joined Galei Aviv in 1928 to form Galei HaMaavir, and Dan was founded on
+  // 1.12.1945 from Galei HaMaavir and Ihud Regev (Hamichlol, "Dan"). HaMaavir tested a Leyland double-decker from
+  // Aliya Street along Allenby (JTA, 11.12.1936). Egged was founded on 1.1.1933 from four cooperatives, mostly for
+  // the roads between the towns (Hebrew Wikipedia). The pictures are in preview/transport/; their sources are not
+  // known yet, and the card says so.
+  {
+    const p = (t) => `<p>${esc(t)}</p>`, h = (t) => `<h3>${esc(t)}</h3>`;
+    const commons = (name) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name).replace(/'/g, "%27")}?width=960`;
+    const shot = (file, he, en) => ({ file, he, en });
+    const own = (file, he, en) => ({ file: file + ".jpg", he: he + " מקור התצלום לא זוהה.", en: en + " The source of the picture has not been identified." });
+    const BUSES = [
+      shot(commons("Palestine disturbances 1936. An exhibit at the Fair 'a double decker' motor bus (Tel Aviv) LOC matpc.18132.jpg"),
+        "אוטובוס דו־קומתי ביריד בתל אביב, 1936. אוסף מטסון, ספריית הקונגרס, ויקישיתוף, נחלת הכלל.", "A double-decker at the Tel Aviv fair, 1936. Matson Collection, Library of Congress, Wikimedia Commons, public domain."),
+      own("doubledecker", "אוטובוס דו־קומתי מול בניין קולנוע בתל אביב.", "A double-decker by a Tel Aviv cinema."),
+      shot(commons("110277 tel aviv - magen david square PikiWiki Israel.png"),
+        "כיכר מגן דוד, שנות ה־30. ישראל פרקר, פיקיוויקי, ויקישיתוף, נחלת הכלל.", "Magen David Square, 1930s. Israel Preker, PikiWiki, Wikimedia Commons, public domain."),
+      shot(commons("MUGRABI SQUARE IN TEL AVIV. כיכר מוגרבי בתל אביב.D24-097.jpg"),
+        "כיכר מוגרבי, 1934. צילום: זולטן קלוגר, לשכת העיתונות הממשלתית, ויקישיתוף, נחלת הכלל.", "Mugrabi Square, 1934. Photo: Zoltan Kluger, Government Press Office, Wikimedia Commons, public domain."),
+      own("driver_line4", "נהג ליד אוטובוס, קו 4.", "A driver by a bus on line 4."),
+      own("egged_station", "תחנת אוטובוסים של אגד.", "An Egged bus station."),
+      own("station_sea", "חניית אוטובוסים ברחוב היורד אל הים.", "Buses parked on a street running down to the sea."),
+      own("old_green_bus", "אוטובוס ישן שנשמר, בתצלום מאוחר.", "A preserved old bus, photographed in later years.")
+    ];
+    const TICKETS = [
+      shot(commons("A BUS TICKET VENDOR IN TEL AVIV. מוכרת כרטיסי אוטובוס בתל אביב.D24-043.jpg"),
+        "מכירת כרטיסי אוטובוס בתל אביב, 1936. צילום: זולטן קלוגר, לשכת העיתונות הממשלתית, ויקישיתוף, נחלת הכלל.", "Selling bus tickets in Tel Aviv, 1936. Photo: Zoltan Kluger, Government Press Office, Wikimedia Commons, public domain."),
+      own("ticket_6mils", "כרטיס נסיעה של המעביר, 6 מיל.", "A HaMaavir ride ticket, 6 mils."),
+      own("ticket_60mils", "כרטיסייה של המעביר, 60 מיל.", "A HaMaavir multi-ride card, 60 mils."),
+      own("monthly_pass", "כרטיס מנוי: המעביר, אגודה שתופית.", "A season pass: HaMaavir, cooperative society.")
+    ];
+    CARDS.transport = {
+      title: say("האוטובוסים של תל אביב", "The buses of Tel Aviv"), by: say("המעביר, אגד ודן", "HaMaavir, Egged and Dan"), sub: say("1928 עד 1945", "1928 to 1945"),
+      body: [], buses: BUSES, tickets: TICKETS,
+      extra: `<div class="slides" id="bus-slides" hidden></div>`
+        + h(say("המעביר", "HaMaavir"))
+        + p(say("המעביר היה קואופרטיב האוטובוסים העירוניים של תל אביב. ב־1928 התאחדו המעביר וגלי אביב לארגון אחד, גלי המעביר.",
+          "HaMaavir was Tel Aviv's city bus cooperative. In 1928 HaMaavir and Galei Aviv joined into one, Galei HaMaavir."))
+        + p(say("בדצמבר 1936 בחנה המעביר אוטובוס דו־קומתי מתוצרת ליילנד, כדי להקל על העומס ברחובות. המסלול: מרחוב העליה, דרך אלנבי וכיכר הרברט סמואל, אל רחוב ארלוזורוב.",
+          "In December 1936 HaMaavir tried a Leyland double-decker to ease the crowded streets: from Aliya Street, along Allenby and Herbert Samuel Square, to Arlosoroff Street."))
+        + h(say("כרטיסים", "Tickets"))
+        + p(say("על הכרטיסים נכתב: שרות אוטובוסים ציבורי בתל אביב. המחיר צוין במילים, המטבע של אותם ימים.", "The tickets read: public bus service in Tel Aviv. Prices were in mils, the money of the time."))
+        + `<div class="slides" id="ticket-slides" hidden></div>`
+        + h(say("אגד", "Egged"))
+        + p(say("אגד נוסדה ב־1 בינואר 1933 מאיחוד של ארבעה קואופרטיבים, ואת שמה הציע חיים נחמן ביאליק. עיקר הקווים שלה היו בין הערים, ובהן ירושלים, תל אביב וחיפה.",
+          "Egged was founded on 1 January 1933 from four cooperatives, and Haim Nahman Bialik suggested its name. Its lines ran mostly between the towns, among them Jerusalem, Tel Aviv and Haifa."))
+        + h(say("דן", "Dan"))
+        + p(say("ב־1 בדצמבר 1945 התאחדו גלי המעביר ואיחוד רגב לקואופרטיב חדש בשם דן.",
+          "On 1 December 1945 Galei HaMaavir and Ihud Regev merged into a new cooperative, Dan.")),
+      credit: say("מקורות: ויקיפדיה העברית (אגד), המכלול (דן), סוכנות הידיעות היהודית, 11.12.1936. שם הצלם והרישיון מופיעים ליד התצלומים.",
+        "Sources: Hebrew Wikipedia (Egged), Hamichlol (Dan), Jewish Telegraphic Agency, 11.12.1936. Photographers and licences are named beside the pictures."),
+      links: [
+        { t: say("ויקיפדיה: אגד", "Hebrew Wikipedia: Egged"), u: "https://he.wikipedia.org/wiki/%D7%90%D7%92%D7%93" },
+        { t: say("המכלול: דן", "Hamichlol: Dan"), u: "https://www.hamichlol.org.il/%D7%97%D7%91%D7%A8%D7%AA_%D7%93%D7%9F" },
+        { t: say("הידיעה מ־1936 על הדו־קומתי", "The 1936 report on the double-decker"), u: "https://www.jta.org/archive/double-deck-bus-tested-in-tel-aviv" }
+      ]
+    };
+  }
+  // the two sliders wake up when the card is drawn (refSlides, web/about.js)
+  new MutationObserver(() => {
+    [["bus-slides", "buses"], ["ticket-slides", "tickets"]].forEach(([id, list]) => {
+      const box = document.getElementById(id);
+      if (box && !box.dataset.on) { box.dataset.on = "1"; refSlides(box, CARDS.transport[list], "../transport/"); }
+    });
+  }).observe(document.getElementById("card"), { childList: true, subtree: true });
+  // at the edge of the walk, where the buses go round the square
+  addHotspot("transport", "person", P(33, D(245), 3.0), P(23.5, D(240), 1.75), P(41, D(251), 2.2));
+  hotspots[hotspots.length - 1].aside = true;
   // ---------- the cards in English (Zina, the levels, the cinema and "about" carry both languages in their own files) ----------
   if (LANG_EN) {
     const wiki = { t: "Hebrew Wikipedia: Zina Dizengoff Square", u: WIKI_SQ };
@@ -2151,11 +2226,11 @@ $("info-btn").addEventListener("click", () => openAbout());
   const WHATSAPP = "972512868309";        // international form, digits only. The number is never shown, the button opens a chat
   // the research pictures, one at a time with dots below. They live in about/archive:
   // where the list is missing the slider simply is not there
-  async function refSlides(box) {
-    let list;
-    try { const r = await fetch("../about/archive/ref/list.json", { cache: "no-store" }); if (!r.ok) return; list = await r.json(); } catch (e) { return; }
+  async function refSlides(box, own, dir = "../about/archive/ref/") {   // own: a list of {file, he, en} from another card
+    let list = own;
+    if (!list) try { const r = await fetch(dir + "list.json", { cache: "no-store" }); if (!r.ok) return; list = await r.json(); } catch (e) { return; }
     if (!box.isConnected || !list.length) return;
-    box.innerHTML = `<div class="view" dir="ltr"><div class="track">${list.map((p) => { const cap = say(p.he, p.en); return `<figure><img src="../about/archive/ref/${p.file}" alt="${esc(cap)}" loading="lazy" draggable="false"><figcaption dir="${say("rtl", "ltr")}">${esc(cap)}</figcaption></figure>`; }).join("")}</div>
+    box.innerHTML = `<div class="view" dir="ltr"><div class="track">${list.map((p) => { const cap = say(p.he, p.en); return `<figure><img src="${/^https:/.test(p.file) ? "" : dir}${p.file}" alt="${esc(cap)}" loading="lazy" draggable="false"><figcaption dir="${say("rtl", "ltr")}">${esc(cap)}</figcaption></figure>`; }).join("")}</div>
       <div class="arrows">${[["prev", "התמונה הקודמת", "Previous picture", "M14.5 5.5L8 12l6.5 6.5"], ["next", "התמונה הבאה", "Next picture", "M9.5 5.5L16 12l-6.5 6.5"]].map((a) => `<button type="button" class="${a[0]}" aria-label="${say(a[1], a[2])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[3]}"/></svg></button>`).join("")}</div></div>
       <div class="dots" dir="ltr">${list.map((p, i) => `<button type="button" aria-label="${say("תמונה", "Picture")} ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("")}</div>`;
     box.hidden = false;
@@ -2209,9 +2284,10 @@ $("info-btn").addEventListener("click", () => openAbout());
           shot("archive/compare_square", say("הבריכה, הגדר והטבעות. זיהוי הרחוב בתצלום הזה לא ודאי", "The pool, the fence and the rings. The street in this photograph is not identified for certain")) + shot("archive/compare_cinema", say("קולנוע כיכר דיזנגוף. התצלום מאוחר מ־1940", "Dizengoff Square Cinema. The photograph is later than 1940")), true)}
         ${step(say("הקמת חנויות, דמויות ומכוניות: חיסכון במשאבים", "Building shops, figures and cars: saving resources"), say("במקום לבנות בתלת־ממד אינספור חנויות, כל חנות היא משטח שטוח בחזית. סרקנו את קומות הקרקע האפורות ויצרנו קובצי JSON עם המידות, גבולות הגזרה והסגנון, ולפיהם Codex צייר 20 חזיתות שממלאות את כל הטבעת. השלטים שמעליהן נכתבים בנפרד, בקוד.</p><p>גם את הדמויות לא יצרנו אחת אחת מאפס: מהספרייה החינמית Polyfork דגמנו כמה גברים, נשים וילדים, והתאמנו אותם לתקופה בלבוש, בצבעים ובכובעים, וגם בתנועה. כך נוצר קהל מגוון.</p><p>גם המכוניות נולדו מאיסוף לא מעט תמונות רפרנס מאותן שנים: מכוניות, אוטובוסים ועגלה. קודם הן נבנו ב־Blender, ואחר כך הוחלקו ושופרו, כולל פנסים שנדלקים בלילה. הצבעים הם פרשנות.</p><p>כל זה חוסך משאבים: הדגם כולו נדחס לכ־6 מגה ונטען מהר גם בטלפון. הכלים: Blender, Three.js, OpenStreetMap, Claude Code ו־Codex.", "Instead of modelling endless shops in 3D, each shop is a flat panel on the front. We scanned the grey ground floors and wrote JSON files with the sizes, the cut lines and the style, and from them Codex drew 20 fronts that fill the whole ring. The signs above them are typeset apart, by code.</p><p>The figures were not made one by one from nothing either: we took a few men, women and children from the free Polyfork library and fitted them to the period in clothes, colours and hats, and in movement. This gives a varied crowd.</p><p>The cars too came from collecting a good number of reference pictures from those years: cars, buses and a cart. They were first built in Blender, then smoothed and improved, with lamps that light up at night. The colours are interpretation.</p><p>All this saves resources: the whole model is compressed to about 6 MB, so it loads quickly on phones too. Tools: Blender, Three.js, OpenStreetMap, Claude Code and Codex."))}
       </ol>
-      <div class="tools"><h4>${say("שני עמודים מאחורי הקלעים", "Two pages from behind the scenes")}</h4>
+      <div class="tools"><h4>${say("שלושה עמודים מאחורי הקלעים", "Three pages from behind the scenes")}</h4>
         ${tool("showcase-shops", "tool_shops", say("החנויות והשלטים", "The shops and their signs"), say("20 ציורים ממלאים את כל החנויות סביב הכיכר, והשלטים נכתבים בנפרד, בקוד. כך העברית מדויקת, שם מתחלף בלי לצייר מחדש, והאתר נשאר קל בטלפון.", "20 drawings fill all the shops round the square, and the signs are typeset apart, by code. The Hebrew comes out exact, a name changes without redrawing, and the site stays light on a phone."))}
         ${tool("showcase-people", "tool_people", say("הדמויות", "The figures"), say("כל האנשים בכיכר יצאו משישה דגמים פתוחים: צבועים מחדש, עם כובעים של התקופה ופחות משולשים. עמוד בדיקה מציג כל דמות לבד, כדי לתקן לפני שהיא נכנסת לכיכר.", "Everyone in the square came out of six open models: repainted, given period hats and fewer triangles. A review page shows each figure alone, to fix it before it joins the square."))}
+        ${tool("showcase-vehicles", "tool_vehicles", say("כלי התחבורה", "The vehicles"), say("אוטובוסים, מכוניות, משאית ועגלות: נבנו ב־Blender לפי תמונות רפרנס מאותן שנים, הוחלקו וקיבלו פנסים.", "Buses, cars, a lorry and carts: built in Blender from reference pictures of those years, smoothed and given lamps."))}
       </div>
       <h3>${say("מה מדויק ומה משוער", "What is accurate and what is estimated")}</h3>
       ${$("notes").querySelector("ul").outerHTML}

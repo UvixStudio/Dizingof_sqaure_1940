@@ -4,7 +4,7 @@
 The working pages are not changed. The copies add a short explanation (Hebrew, English with ?lang=en) and a way
 back to the square, the shop drawings are packed as JPEG, and the "to fix" marking of the figures page is left out.
 Run after either working page changes:  python blender/make_showcase.py"""
-import glob, os, shutil
+import glob, json, os, shutil
 
 from PIL import Image
 
@@ -87,6 +87,68 @@ PEOPLE = story(
      "<p>Based on %s by <a href=\"https://polyfork.dev\" target=\"_blank\" rel=\"noopener\"><bdi>Polyfork</bdi></a>, licensed %s. The models were changed. The labels below are in Hebrew.</p>" % (CREDIT, CC)))
 
 
+VEHICLES = story(
+    ("איך נבנו הרכבים", "התנועה סביב הכיכר היא חלק מהאווירה. כך נולדו כלי הרכב:",
+     [("לפי תצלומים.", "נאספו תמונות רפרנס מאותן שנים, והצורות נבנו לפיהן."),
+      ("בנייה ב־Blender.", "כל רכב מתחיל בצללית צד פשוטה שמקבלת עובי, ופינותיה מעוגלות."),
+      ("החלקה ושיפור.", "הפינות הוחלקו ונוספו פרטים: כנפיים, גלגלים, פנסים ושלט."),
+      ("קלים לטלפון.", "מעט משולשים וכמה צבעים אחידים. בסצנה הם נוסעים סביב הכיכר.")],
+     "<p>\"המעביר\" היה קואופרטיב האוטובוסים של תל אביב. צורת הכיתוב, הצבעים והפרטים הם פרשנות.</p>"),
+    ("How the vehicles were made", "The traffic round the square is part of its feel. This is how the vehicles came to be:",
+     [("From photographs.", "Reference pictures from those years were collected, and the shapes follow them."),
+      ("Built in Blender.", "Each starts as a simple side profile given a width, with its edges rounded."),
+      ("Smoothed and improved.", "Edges were smoothed and details added: fenders, wheels, lamps and lettering."),
+      ("Light on phones.", "Few triangles and a handful of plain colours. In the scene they drive round the square.")],
+     "<p>HaMaavir was the bus cooperative of Tel Aviv. The lettering, the colours and the details are interpretation.</p>"))
+VEHICLE_NAMES = {"car_bus_city": ("אוטובוס עירוני", "City bus"), "car_bus": ("אוטובוס עם מטען על הגג", "Bus with a roof rack"),
+                 "car_sedan": ("מכונית ארבע דלתות", "Four-door saloon"), "car_coupe": ("מכונית קופה", "Coupe"), "car_van": ("מסחרית", "Van"),
+                 "car_truck": ("משאית", "Lorry"), "car_cart": ("עגלה וסוס", "Horse and cart"), "cycle_a": ("אופניים", "Bicycle"),
+                 "kidbike_a": ("אופני ילדים", "Child's bicycle"), "pram_a": ("עגלת תינוק", "Pram")}
+PAINTS = {"car_black": ("שחור", "black"), "car_cream": ("קרם", "cream"), "car_green": ("ירוק", "green"), "car_grey": ("אפור", "grey"),
+          "car_maroon": ("בורדו", "maroon"), "car_navy": ("כחול כהה", "navy"), "bus_blue": ("כחול", "blue")}
+
+
+def vehicles():
+    """Pictures come from make_vehicle_shots.py."""
+    out = os.path.join(PREVIEW, "showcase-vehicles")
+    listed = json.loads(read(os.path.join(out, "renders", "list.json")))
+    cards = ""
+    for v in listed:
+        he, en = VEHICLE_NAMES[v["kind"]]
+        if v["paint"] in PAINTS:
+            he, en = he + ", " + PAINTS[v["paint"]][0], en + ", " + PAINTS[v["paint"]][1]
+        he, en = "%s · %d בסצנה" % (he, v["count"]), "%s · %d in the scene" % (en, v["count"])
+        cards += '<figure><img src="renders/%s" alt="" loading="lazy"><figcaption data-he="%s" data-en="%s">%s</figcaption></figure>' % (v["file"], he, en, he)
+    total = sum(v["count"] for v in listed)
+    page = """<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הרכבים | כיכר צינה (דיזנגוף) 1938</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
+<style>
+  body { margin: 0; padding: 16px 0 32px; background: #ece3cc; color: #2d2016; font: 400 1rem/1.5 "Heebo", "Segoe UI", Arial, sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 14px; width: min(100% - 2rem, 62rem); margin: 16px auto 0; }
+  figure { margin: 0; background: #fbf6e8; border: 1px solid #d8c9a4; border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  figcaption { padding: 8px 12px 10px; font-weight: 700; }
+</style>
+""" + STYLE + "</head><body>\n" + VEHICLES + '<div class="grid">' + cards + """</div>
+<script>
+  if (/[?&]lang=en\\b/.test(location.search)) { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; document.title = "The vehicles | Zina Square (Dizengoff) 1938";
+    document.querySelectorAll("figcaption").forEach((c) => { c.textContent = c.dataset.en; }); }
+</script>
+</body></html>
+"""
+    write(os.path.join(out, "index.html"), page)
+    sheet = Image.new("RGB", (960, 640))
+    first = {}
+    for v in listed:
+        first.setdefault(v["kind"], v["file"])
+    for i, kind in enumerate(("car_bus_city", "car_sedan", "car_truck", "car_cart")):
+        sheet.paste(Image.open(os.path.join(out, "renders", first[kind])).resize((480, 320), Image.LANCZOS), ((i % 2) * 480, (i // 2) * 320))
+    sheet.save(os.path.join(PREVIEW, "about", "tool_vehicles.webp"), "WEBP", quality=80, method=6)
+    print("vehicles:", len(listed), "pictures,", total, "in the scene")
+
+
 def shops():
     src, out = os.path.join(PREVIEW, "shops"), os.path.join(PREVIEW, "showcase-shops")
     for part in ("renders", "signs"):
@@ -134,6 +196,7 @@ def people():
 if __name__ == "__main__":
     shops()
     people()
-    for d in ("showcase-shops", "showcase-people"):
+    vehicles()
+    for d in ("showcase-shops", "showcase-people", "showcase-vehicles"):
         files = [p for p in glob.glob(os.path.join(PREVIEW, d, "**"), recursive=True) if os.path.isfile(p)]
         print(d, len(files), "files", round(sum(map(os.path.getsize, files)) / 1e6, 1), "MB")

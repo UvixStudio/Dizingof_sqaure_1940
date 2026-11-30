@@ -1,0 +1,92 @@
+[
+ {
+  "file": "v01.jpg",
+  "kind": "car_bus_city",
+  "paint": "bus_blue",
+  "count": 1
+ },
+ {
+  "file": "v02.jpg",
+  "kind": "car_bus_city",
+  "paint": "car_cream",
+  "count": 2
+ },
+ {
+  "file": "v03.jpg",
+  "kind": "car_bus",
+  "paint": "car_grey",
+  "count": 2
+ },
+ {
+  "file": "v04.jpg",
+  "kind": "car_sedan",
+  "paint": "car_black",
+  "count": 4
+ },
+ {
+  "file": "v05.jpg",
+  "kind": "car_sedan",
+  "paint": "car_green",
+  "count": 2
+ },
+ {
+  "file": "v06.jpg",
+  "kind": "car_sedan",
+  "paint": "car_grey",
+  "count": 3
+ },
+ {
+  "file": "v07.jpg",
+  "kind": "car_sedan",
+  "paint": "car_maroon",
+  "count": 1
+ },
+ {
+  "file": "v08.jpg",
+  "kind": "car_sedan",
+  "paint": "car_navy",
+  "count": 1
+ },
+ {
+  "file": "v09.jpg",
+  "kind": "car_coupe",
+  "paint": "car_black",
+  "count": 2
+ },
+ {
+  "file": "v10.jpg",
+  "kind": "car_coupe",
+  "paint": "car_maroon",
+  "count": 1
+ },
+ {
+  "file": "v11.jpg",
+  "kind": "car_coupe",
+  "paint": "car_navy",
+  "count": 1
+ },
+ {
+  "file": "v12.jpg",
+  "kind": "car_van",
+  "paint": "car_cream",
+  "count": 2
+ },
+ {
+  "file": "v13.jpg",
+  "kind": "car_van",
+  "paint": "car_maroon",
+  "count": 1
+ },
+ {
+  "file": "v14.jpg",
+  "kind": "car_truck",
+  "paint": "car_green",
+  "count": 2
+ },
+ {
+  "file": "v15.jpg",
+  "kind": "car_cart",
+  "paint": "",
+  "count": 2
+ }
+]
