@@ -122,7 +122,7 @@ def vehicles():
     total = sum(v["count"] for v in listed)
     page = """<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>הרכבים | כיכר צינה (דיזנגוף) 1938</title>
+<title>הרכבים | כיכר צינה דיזנגוף 1938</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
 <style>
   body { margin: 0; padding: 16px 0 32px; background: #ece3cc; color: #2d2016; font: 400 1rem/1.5 "Heebo", "Segoe UI", Arial, sans-serif; }
@@ -133,7 +133,7 @@ def vehicles():
 </style>
 """ + STYLE + "</head><body>\n" + VEHICLES + '<div class="grid">' + cards + """</div>
 <script>
-  if (/[?&]lang=en\\b/.test(location.search)) { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; document.title = "The vehicles | Zina Square (Dizengoff) 1938";
+  if (/[?&]lang=en\\b/.test(location.search)) { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; document.title = "The vehicles | Zina Dizengoff Square 1938";
     document.querySelectorAll("figcaption").forEach((c) => { c.textContent = c.dataset.en; }); }
 </script>
 </body></html>
@@ -163,8 +163,8 @@ def shops():
     write(os.path.join(out, "catalog.js"), catalog)
     shutil.copyfile(os.path.join(src, "signs.js"), os.path.join(out, "signs.js"))
     page = read(os.path.join(src, "index.html"))
-    page = rep(page, "<title>חנויות | כיכר דיזנגוף 1939</title>", "<title>החנויות | כיכר צינה (דיזנגוף) 1938</title>")
-    page = rep(page, "<strong>כיכר דיזנגוף · 1939</strong>", "<strong>כיכר צינה (דיזנגוף) · 1938</strong>")
+    page = rep(page, "<title>חנויות | כיכר דיזנגוף 1939</title>", "<title>החנויות | כיכר צינה דיזנגוף 1938</title>")
+    page = rep(page, "<strong>כיכר דיזנגוף · 1939</strong>", "<strong>כיכר צינה דיזנגוף · 1938</strong>")
     page = rep(page, 'href="../people/index.html">בדיקת דמויות</a>', 'href="../showcase-people/">הדמויות</a>')
     page = rep(page, "</head>", STYLE + "</head>")
     page = rep(page, '<main class="wrap">', SHOPS + '<main class="wrap">')
@@ -179,7 +179,7 @@ def people():
     page = read(os.path.join(src, "index.html"))
     assert page.count("<title>") == 1
     head, rest = page.split("<title>")
-    page = head + "<title>הדמויות | כיכר צינה (דיזנגוף) 1938" + rest[rest.index("</title>"):]
+    page = head + "<title>הדמויות | כיכר צינה דיזנגוף 1938" + rest[rest.index("</title>"):]
     page = rep(page, "</head>", STYLE + """<style>
   [data-a="bad"], #marked { display: none; }
   .story { margin-top: 14px; }

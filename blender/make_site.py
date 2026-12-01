@@ -96,12 +96,12 @@ html = rep(html, "family=Frank+Ruhl+Libre:wght@500;700", "family=Frank+Ruhl+Libr
 SITE = "https://dizingof-sqaure-1940.vercel.app"
 html = rep(html, 'property="og:url" content="%s/src/"' % SITE, 'property="og:url" content="%s/"' % SITE)
 html = rep(html, 'property="og:image:height" content="628"', 'property="og:image:height" content="630"')
-html, n = re.subn(r"/assets/og\.jpg\?v=2", "/assets/og.jpg?v=5", html)
+html, n = re.subn(r"/assets/og\.jpg\?v=2", "/assets/og.jpg?v=6", html)
 assert n == 2, ("share picture addresses", n)
 FA = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/"      # solid LinkedIn / WhatsApp marks in "about"
 html = rep(html, "</head>", '<link rel="stylesheet" href="%sfontawesome.min.css">\n<link rel="stylesheet" href="%sbrands.min.css">\n</head>' % (FA, FA))
 # the project's name: Zina Square, which is Dizengoff Square today
-NAME = "כיכר צינה (דיזנגוף)"
+NAME = "כיכר צינה דיזנגוף"
 html = rep(html, "<title>כיכר דיזנגוף 1940</title>", "<title>%s 1938</title>" % NAME)
 html = rep(html, 'property="og:title" content="כיכר דיזנגוף 1940"', 'property="og:title" content="%s 1938"' % NAME)
 html, n = re.subn("(שחזור תלת־ממדי מסוגנן של |סקיצה תלת־ממדית של )כיכר דיזנגוף", lambda m: m.group(1) + NAME, html)
@@ -113,7 +113,7 @@ html, n = re.subn("(%s(?: בתל אביב)? ב־)1940" % re.escape(NAME), r"\g<1
 assert n == 3, ("descriptions with the old year", n)
 html = rep(html, '<div dir="rtl">', '''<div dir="rtl">
   <div class="loading" id="loading" role="status">
-    <div class="plate">כיכר צינה (דיזנגוף)<small>שחזור תלת־ממד 1938</small></div>
+    <div class="plate">כיכר צינה דיזנגוף<small>שחזור תלת־ממד 1938</small></div>
     <div class="load-track"><i id="load-bar"></i></div>
     <p><span id="load-text">טוענים את הכיכר</span> <span id="load-pct" dir="ltr">0%</span></p>
     <button class="pill" id="load-again" hidden>לנסות שוב</button>

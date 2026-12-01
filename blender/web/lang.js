@@ -8,7 +8,7 @@
   })();
   const EN_TEXT = {
     // title and loading
-    "כיכר צינה (דיזנגוף)": "Zina Square (Dizengoff)", "שחזור תלת־ממד 1938": "3D reconstruction, 1938",
+    "כיכר צינה דיזנגוף": "Zina Dizengoff Square", "שחזור תלת־ממד 1938": "3D reconstruction, 1938",
     "טוענים את הכיכר": "Loading the square", "מרכיבים את הכיכר": "Putting the square together", "מדליקים את האור": "Switching on the lights",
     "לנסות שוב": "Try again", "כניסה לכיכר": "Enter the square", "הטעינה נכשלה. בדקו את החיבור.": "Loading failed. Check your connection.",
     // the bar and its menus
@@ -16,7 +16,7 @@
     "סיבוב עם הטלפון": "Turn with phone", "יישור לצפון": "Align north", "נקודות מידע": "Stories",
     "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "האוטובוסים של תל אביב": "The buses of Tel Aviv", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
     "שליטה": "Controls", "בחירת מצלמה": "Choose a camera", "מצלמות": "Cameras", "גרירה מסובבת את הסצנה": "Drag to look around",
-    "סקיצה תלת־ממדית של כיכר צינה (דיזנגוף) ב־1938": "A 3D sketch of Zina Square (Dizengoff) in 1938", "חזרה למבט הפתיחה": "Back to the opening view",
+    "סקיצה תלת־ממדית של כיכר צינה דיזנגוף ב־1938": "A 3D sketch of Zina Dizengoff Square in 1938", "חזרה למבט הפתיחה": "Back to the opening view",
     "סגירה": "Close", "סגירת החלון": "Close", "נגן את הסרטון": "Play the video",
     // the round button
     "אודות": "About", "שיתוף": "Share", "מוד לילה": "Night", "אור יום": "Daylight", "סיור היכרות": "Quick tour", "תפריט": "Menu", "תפריט: אודות, שיתוף, יום ולילה": "Menu: about, share, day and night",
@@ -30,7 +30,7 @@
     "הקישור הועתק": "Link copied", "העתיקו את הקישור משורת הכתובת": "Copy the link from the address bar",
     // the opening and the tour
     "דלג": "Skip", "הבא": "Next", "סיום": "Done", "בואו נתחיל": "Let's start",
-    "ברוכים הבאים לכיכר צינה (דיזנגוף)": "Welcome to Zina Square (Dizengoff)",
+    "ברוכים הבאים לכיכר צינה דיזנגוף": "Welcome to Zina Dizengoff Square",
     "שחזור מקורי לפי התוכניות של האדריכלית ג'ניה אוורבוך, שלפיהן נחנכה כיכר צינה ב־1938: מבנה הבניינים, הרחובות, ונקודות עניין היסטוריות מהשנים הראשונות ועד היום.":
       "An original reconstruction after the plans of architect Genia Averbuch, by which the square opened in 1938: the buildings, the streets, and points of history from its first years to today.",
     "בוחרים מאיפה להסתכל: מהגג, ממבט על, מתוך הכיכר או מאחורי מכונית.": "Choose where to look from: a rooftop, bird's eye, inside the square or behind a car.",
@@ -70,7 +70,7 @@
   }
   if (LANG_EN) {
     const html = document.documentElement;
-    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Square (Dizengoff) 1938";
+    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Dizengoff Square 1938";
     document.querySelectorAll("body > div[dir]").forEach((d) => { d.dir = "ltr"; });     // the page's right-to-left wrapper
     const swap = (s) => {
       const key = s.trim(), count = key.match(/^(\d+) מתוך (\d+)$/);

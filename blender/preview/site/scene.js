@@ -10,7 +10,7 @@
   })();
   const EN_TEXT = {
     // title and loading
-    "כיכר צינה (דיזנגוף)": "Zina Square (Dizengoff)", "שחזור תלת־ממד 1938": "3D reconstruction, 1938",
+    "כיכר צינה דיזנגוף": "Zina Dizengoff Square", "שחזור תלת־ממד 1938": "3D reconstruction, 1938",
     "טוענים את הכיכר": "Loading the square", "מרכיבים את הכיכר": "Putting the square together", "מדליקים את האור": "Switching on the lights",
     "לנסות שוב": "Try again", "כניסה לכיכר": "Enter the square", "הטעינה נכשלה. בדקו את החיבור.": "Loading failed. Check your connection.",
     // the bar and its menus
@@ -18,7 +18,7 @@
     "סיבוב עם הטלפון": "Turn with phone", "יישור לצפון": "Align north", "נקודות מידע": "Stories",
     "חנוכת הכיכר 1938": "The 1938 opening", "צינה דיזנגוף": "Zina Dizengoff", "הכיכר עולה ויורדת": "Up and down again", "האוטובוסים של תל אביב": "The buses of Tel Aviv", "ג'ניה אוורבוך": "Genia Averbuch", "קולנוע כיכר דיזנגוף": "Dizengoff Square Cinema",
     "שליטה": "Controls", "בחירת מצלמה": "Choose a camera", "מצלמות": "Cameras", "גרירה מסובבת את הסצנה": "Drag to look around",
-    "סקיצה תלת־ממדית של כיכר צינה (דיזנגוף) ב־1938": "A 3D sketch of Zina Square (Dizengoff) in 1938", "חזרה למבט הפתיחה": "Back to the opening view",
+    "סקיצה תלת־ממדית של כיכר צינה דיזנגוף ב־1938": "A 3D sketch of Zina Dizengoff Square in 1938", "חזרה למבט הפתיחה": "Back to the opening view",
     "סגירה": "Close", "סגירת החלון": "Close", "נגן את הסרטון": "Play the video",
     // the round button
     "אודות": "About", "שיתוף": "Share", "מוד לילה": "Night", "אור יום": "Daylight", "סיור היכרות": "Quick tour", "תפריט": "Menu", "תפריט: אודות, שיתוף, יום ולילה": "Menu: about, share, day and night",
@@ -32,7 +32,7 @@
     "הקישור הועתק": "Link copied", "העתיקו את הקישור משורת הכתובת": "Copy the link from the address bar",
     // the opening and the tour
     "דלג": "Skip", "הבא": "Next", "סיום": "Done", "בואו נתחיל": "Let's start",
-    "ברוכים הבאים לכיכר צינה (דיזנגוף)": "Welcome to Zina Square (Dizengoff)",
+    "ברוכים הבאים לכיכר צינה דיזנגוף": "Welcome to Zina Dizengoff Square",
     "שחזור מקורי לפי התוכניות של האדריכלית ג'ניה אוורבוך, שלפיהן נחנכה כיכר צינה ב־1938: מבנה הבניינים, הרחובות, ונקודות עניין היסטוריות מהשנים הראשונות ועד היום.":
       "An original reconstruction after the plans of architect Genia Averbuch, by which the square opened in 1938: the buildings, the streets, and points of history from its first years to today.",
     "בוחרים מאיפה להסתכל: מהגג, ממבט על, מתוך הכיכר או מאחורי מכונית.": "Choose where to look from: a rooftop, bird's eye, inside the square or behind a car.",
@@ -72,7 +72,7 @@
   }
   if (LANG_EN) {
     const html = document.documentElement;
-    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Square (Dizengoff) 1938";
+    html.lang = "en"; html.dir = "ltr"; document.title = "Zina Dizengoff Square 1938";
     document.querySelectorAll("body > div[dir]").forEach((d) => { d.dir = "ltr"; });     // the page's right-to-left wrapper
     const swap = (s) => {
       const key = s.trim(), count = key.match(/^(\d+) מתוך (\d+)$/);
@@ -1527,7 +1527,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     });
     placeShadows();
   }
-  const BUILD = 1796081408;
+  const BUILD = 1796105834;
   setInterval(async () => {
     try {
       const v = await (await fetch("build.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -2262,7 +2262,7 @@ $("info-btn").addEventListener("click", () => openAbout());
     const tool = (page, picture, title, text) => `<a class="tool" href="../${page}/?lang=${say("he", "en")}" target="_blank" rel="noopener"><img src="../about/${picture}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${title}</b><span>${text}</span><em>${say("לעמוד המלא", "Open the page")}</em></a>`;
     const step = (title, text, pictures, needs) => `<li${needs ? ' data-needs="1"' : ""}><h4>${title}</h4><p>${text}</p>${pictures ? `<div class="shots">${pictures}</div>` : ""}</li>`;
     const social = (url, label, icon) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"><i class="fa-brands ${icon}" aria-hidden="true"></i></a>`;
-    card.innerHTML = `<div class="head"><div><h2 id="card-title">${say("אודות הפרויקט", "About the project")}</h2><p class="by">${say("כיכר צינה (דיזנגוף), מהחנוכה ב־1938", "Zina Square (Dizengoff), from its opening in 1938")}</p></div><button class="x" id="card-x" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll">
+    card.innerHTML = `<div class="head"><div><h2 id="card-title">${say("אודות הפרויקט", "About the project")}</h2><p class="by">${say("כיכר צינה דיזנגוף, מהחנוכה ב־1938", "Zina Dizengoff Square, from its opening in 1938")}</p></div><button class="x" id="card-x" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll">
       <p class="lead">${say("שחזור תלת־ממדי של הכיכר בשנים הראשונות שלה. בתוכה מחכות נקודות מידע על הרגעים והאנשים המרכזיים: לחצו על אחת מהן וגלו את הסיפור.", "A 3D reconstruction of the square in its first years. Inside it, points of information wait with the main moments and people: tap one and discover the story.")}</p>
       <p class="lead">${say("זהו פרויקט ללא מטרות רווח: מחווה היסטורית ואמנותית, שנועדה להעביר ידע ולהציע חוויה חדשה לכל חובבי תל אביב וההיסטוריה, באשר הם.", "This is a not-for-profit project: a historical and artistic homage, made to share knowledge and offer a new experience to everyone who loves Tel Aviv and history, wherever they are.")}</p>
       <section class="creator">
@@ -2319,8 +2319,8 @@ $("info-btn").addEventListener("click", () => openAbout());
   }
 
   // ---------- sharing the square: from the round button and from the end of "about" ----------
-  const SHARE = LANG_EN ? { title: "Zina Square (Dizengoff) 1938", text: "You've walked past Dizengoff Square a thousand times. Never seen it like this.\nAn immersive 3D reconstruction that drops you into the middle of Zina Square in 1938: the fountain, the white Bauhaus houses and the people of the time.\nWalk around the square and switch cameras: from inside it, from the pavement, from a roof, from above and even from behind a car.\nPoints of interest wait inside: who designed the square, how it changed shape over the years, and the cinema and culture that grew around it. The rest is yours to discover.\nTurn the sound on, move your phone, and you're there." }
-    : { title: "כיכר צינה (דיזנגוף) 1938", text: "עברתם בדיזנגוף אלף פעם. ככה עוד לא ראיתם אותה.\nשחזור תלת־ממדי חווייתי שזורק אתכם לאמצע כיכר צינה של 1938: המזרקה, בתי הבאוהאוס הלבנים והאנשים של אז.\nמסתובבים בכיכר ומחליפים מצלמות: מתוך הכיכר, מהמדרכה, מהגג, במבט על ואפילו מאחורי מכונית.\nבפנים מחכות נקודות עניין: מי תכננה את הכיכר, איך שינתה צורה לאורך השנים, ואיזה קולנוע ותרבות צמחו סביבה. את השאר תגלו לבד.\nמדליקים סאונד, מזיזים את הטלפון, ואתם שם." };
+  const SHARE = LANG_EN ? { title: "Zina Dizengoff Square 1938", text: "You've walked past Dizengoff Square a thousand times. Never seen it like this.\nAn immersive 3D reconstruction that drops you into the middle of Zina Dizengoff Square in 1938: the fountain, the white Bauhaus houses and the people of the time.\nWalk around the square and switch cameras: from inside it, from the pavement, from a roof, from above and even from behind a car.\nPoints of interest wait inside: who designed the square, how it changed shape over the years, and the cinema and culture that grew around it. The rest is yours to discover.\nTurn the sound on, move your phone, and you're there." }
+    : { title: "כיכר צינה דיזנגוף 1938", text: "עברתם בדיזנגוף אלף פעם. ככה עוד לא ראיתם אותה.\nשחזור תלת־ממדי חווייתי שזורק אתכם לאמצע כיכר צינה של 1938: המזרקה, בתי הבאוהאוס הלבנים והאנשים של אז.\nמסתובבים בכיכר ומחליפים מצלמות: מתוך הכיכר, מהמדרכה, מהגג, במבט על ואפילו מאחורי מכונית.\nבפנים מחכות נקודות עניין: מי תכננה את הכיכר, איך שינתה צורה לאורך השנים, ואיזה קולנוע ותרבות צמחו סביבה. את השאר תגלו לבד.\nמדליקים סאונד, מזיזים את הטלפון, ואתם שם." };
   const SHARE_URL = "https://dizingof-sqaure-1940.vercel.app/";   // always the public address, also from a copy running at home
   function copyText(text) {                                  // the clipboard API needs https or localhost
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
@@ -3043,7 +3043,7 @@ $("info-btn").addEventListener("click", () => openAbout());
   const TOUR_TOUCH = matchMedia("(pointer: coarse)").matches, TOUR_TAP = TOUR_TOUCH ? "נוגעים" : "לוחצים";
   const tourMenu = (id) => ({ btn: document.querySelector('[aria-controls="' + id + '"]'), list: $(id) });
   const TOUR_STEPS = [
-    { title: "ברוכים הבאים לכיכר צינה (דיזנגוף)", text: "שחזור מקורי לפי התוכניות של האדריכלית ג'ניה אוורבוך, שלפיהן נחנכה כיכר צינה ב־1938: מבנה הבניינים, הרחובות, ונקודות עניין היסטוריות מהשנים הראשונות ועד היום.", next: "בואו נתחיל", at: "welcome" },
+    { title: "ברוכים הבאים לכיכר צינה דיזנגוף", text: "שחזור מקורי לפי התוכניות של האדריכלית ג'ניה אוורבוך, שלפיהן נחנכה כיכר צינה ב־1938: מבנה הבניינים, הרחובות, ונקודות עניין היסטוריות מהשנים הראשונות ועד היום.", next: "בואו נתחיל", at: "welcome" },
     { title: "מצלמות", menu: "cam-menu", text: $("gyro").hidden ? "בוחרים מאיפה להסתכל: מהגג, ממבט על, מתוך הכיכר או מאחורי מכונית."
         : "בוחרים מאיפה להסתכל. ולמטה, ״סיבוב עם הטלפון״: מזיזים את הטלפון ימינה ושמאלה, כאילו עומדים בתוך הכיכר. נקודה ירוקה: פועל. נגיעה נוספת מכבה." },
     { title: "נקודות מידע", text: "סיפורים, תצלומים וסרטים. בוחרים נושא, והמצלמה לוקחת אתכם אליו.", menu: "spot-menu" },
